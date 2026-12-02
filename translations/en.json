@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "screen": {
+    "configure": "Set origin and destination",
+    "waiting": "Loading connections…",
+    "failed": "Timetable service unavailable",
+    "none": "No connections found",
+    "stale": "Showing last available data"
+  },
+  "app": {
+    "name": "Deutsche Bahn Departures",
+    "summary": "Live German public transport connections between two chosen stops.",
+    "tile_name": "Connections",
+    "origin": "From",
+    "origin_hint": "Station or stop, e.g. Essen Hbf",
+    "destination": "To",
+    "destination_hint": "Station or stop, e.g. Düsseldorf Hbf",
+    "count": "Connections",
+    "count_hint": "How many upcoming connections to show",
+    "max_changes": "Maximum changes",
+    "max_changes_hint": "0 means direct connections only",
+    "tile_example": "Essen Hbf to Düsseldorf Hbf"
+  }
+}

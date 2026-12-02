@@ -1,0 +1,10 @@
+connections:
+  - origin: Essen Hbf
+    destination: Düsseldorf Hbf
+    count: 5
+    max_changes: 4
+    data:
+      items:
+        - { line: "RE 1", to: "Düsseldorf Hbf", departure: 1796238000, real: 1796238120, platform: "4", status: "Regionalzug" }
+        - { line: "S 6", to: "Düsseldorf Hbf", departure: 1796238600, real: 1796238600, platform: "3", status: "S-Bahn" }
+        - { line: "ICE  nat", to: "Düsseldorf Hbf", departure: 1796239200, real: 1796239200, platform: "1", status: "Fernverkehr" }

@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "screen": {
+    "configure": "Start und Ziel einstellen",
+    "waiting": "Verbindungen werden geladen…",
+    "failed": "Fahrplandienst nicht erreichbar",
+    "none": "Keine Verbindungen gefunden",
+    "stale": "Zeige zuletzt verfügbare Daten"
+  },
+  "app": {
+    "name": "Deutsche Bahn Abfahrten",
+    "summary": "Echtzeit-Verbindungen des deutschen Nah- und Fernverkehrs zwischen zwei Haltestellen.",
+    "tile_name": "Verbindungen",
+    "origin": "Abfahrtsort",
+    "origin_hint": "Bahnhof oder Haltestelle, z. B. Essen Hbf",
+    "destination": "Zielort",
+    "destination_hint": "Bahnhof oder Haltestelle, z. B. Düsseldorf Hbf",
+    "count": "Verbindungen",
+    "count_hint": "Anzahl der anzuzeigenden nächsten Verbindungen",
+    "max_changes": "Maximale Umstiege",
+    "max_changes_hint": "0 bedeutet nur Direktverbindungen",
+    "tile_example": "Essen Hbf nach Düsseldorf Hbf"
+  }
+}
