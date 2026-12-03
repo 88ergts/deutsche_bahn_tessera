@@ -1,14 +1,5 @@
 # Changelog
 
-## 0.4.13
-- Simplifies the tile to the route title and the next departure time at the selected origin.
-- Requests one best journey while still allowing up to two changes internally; only its first leg's departure time is returned and shown.
-- Removes transfer, platform, direction and train-sequence details from the tile data and display.
-
-## 0.4.12
-- Requests three journeys and omits EFA's extra interchange legs, which carried no vehicle number and inflated the response.
-- Keeps the train-bearing legs of transfer journeys while staying below Tessera's 64 KB cap in the measured Essen West S → Düsseldorf Rath Mitte S request.
-
 ## 0.4.11
 - Sends selected EFA global stop IDs with `type_origin=any` and `type_destination=any`, as required by the EFA point-ID format.
 

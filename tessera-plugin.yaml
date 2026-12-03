@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.13
+version: 0.4.11
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -22,7 +22,7 @@ tiles:
     memory: 1800
     data: connections
     example: tile_example
-    preview: { title: "Abfahrt", countdown: departure }
+    preview: { badge: "{line0}", title: "Verbindung", countdown: departure }
     options:
       - { id: origin, kind: choice, options_from: stations, search: true, label: origin, hint: origin_hint }
       - { id: destination, kind: choice, options_from: stations, search: true, label: destination, hint: destination_hint }
@@ -38,12 +38,18 @@ fetch:
       label: name
 
   - id: connections
-    url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=any&name_origin={origin}&type_destination=any&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips=1&ptOptionsActive=1&maxChanges=2&deleteAssignedStops_origin=1&deleteAssignedStops_destination=1&genC=0&genP=0&genMaps=0"
+    url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=any&name_origin={origin}&type_destination=any&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips=4&allInterchangesAsLegs=1&ptOptionsActive=1&maxChanges=2&deleteAssignedStops_origin=1&deleteAssignedStops_destination=1&genC=0&genP=0&genMaps=0"
     every: 60s
     map:
       items: "$.journeys[*]"
       fields:
+        line0: legs[0].transportation.number
+        line1: legs[1].transportation.number
+        line2: legs[2].transportation.number
+        line3: legs[3].transportation.number
+        line4: legs[4].transportation.number
         departure: { path: "legs[0].origin.departureTimePlanned", as: epoch, tz: Europe/Berlin }
         real: { path: "legs[0].origin.departureTimeEstimated", as: epoch, tz: Europe/Berlin }
+        platform: legs[0].origin.properties.platformName
       sort: departure
-      limit: 1
+      limit: 4

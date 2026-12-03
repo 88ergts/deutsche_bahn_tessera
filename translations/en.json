@@ -7,18 +7,22 @@
     "waiting": "Loading connections…",
     "failed": "Timetable service unavailable",
     "none": "No connections found",
-    "stale": "Showing last available data"
+    "stale": "Showing last available data",
+    "column_line": "Train",
+    "column_platform": "Track",
+    "column_direction": "Towards",
+    "column_time": "Time"
   },
   "app": {
     "name": "Deutsche Bahn Departures",
-    "summary": "Shows the next departure time at the origin for a chosen destination.",
+    "summary": "Live German public transport connections between two chosen stops.",
     "tile_name": "Connections",
     "origin": "From",
     "origin_hint": "Search for a station or stop",
     "destination": "To",
     "destination_hint": "Search for a destination station or stop",
     "future_hours": "Look-ahead window (hours)",
-    "future_hours_hint": "Consider departures up to this many hours from now",
+    "future_hours_hint": "Show connections up to this many hours from now",
     "tile_example": "Essen Hbf to Düsseldorf Hbf"
   }
 }
