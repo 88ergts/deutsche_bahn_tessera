@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.5
+version: 0.4.6
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -50,8 +50,8 @@ fetch:
         line2: legs[2].transportation.number
         line3: legs[3].transportation.number
         line4: legs[4].transportation.number
-        departure: { path: legs[0].origin.departureTimePlanned, as: epoch, tz: Europe/Berlin }
-        real: { path: legs[0].origin.departureTimeEstimated, as: epoch, tz: Europe/Berlin }
+        departure: { path: "legs[0].origin.departureTimePlanned", as: epoch, tz: Europe/Berlin }
+        real: { path: "legs[0].origin.departureTimeEstimated", as: epoch, tz: Europe/Berlin }
         platform: legs[0].origin.properties.platformName
       sort: departure
       limit: 12

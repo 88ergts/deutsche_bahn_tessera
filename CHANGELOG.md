@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6
+- Fixes the manifest syntax so Tessera can load the plugin.
+- Updates the preview examples to use the complete-journey data format.
+
 ## 0.4.5
 - Keeps each EFA journey together and shows the train numbers of its successive legs, instead of treating its first leg as the whole connection.
 - Shows the selected destination as the direction for each complete journey.

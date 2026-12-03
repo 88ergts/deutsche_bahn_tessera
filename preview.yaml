@@ -5,6 +5,6 @@ connections:
     max_changes: 4
     data:
       items:
-        - { line: "S3", to: "Hattingen", departure: 1796238000, real: 1796238120, platform: "1", status: "S-Bahn" }
-        - { line: "RE 1", to: "Aachen Hbf", departure: 1796238600, real: 1796238600, platform: "4", status: "Regionalzug" }
-        - { line: "S1", to: "Dortmund Hbf", departure: 1796239200, real: 1796239200, platform: "2", status: "S-Bahn" }
+        - { line0: "S3", line1: "RE 1", departure: 1796238000, real: 1796238120, platform: "1" }
+        - { line0: "RB33", departure: 1796238600, real: 1796238600, platform: "4" }
+        - { line0: "S1", line1: "RE42", line2: "RB33", departure: 1796239200, real: 1796239200, platform: "2" }
