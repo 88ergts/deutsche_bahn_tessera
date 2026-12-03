@@ -1,6 +1,5 @@
 #include "deutsche_bahn.h"
 #include <algorithm>
-#include <cstdio>
 #include <string>
 #include <vector>
 
@@ -9,7 +8,7 @@ using tessera::Font;
 namespace ui = tessera::ui;
 
 struct Connection {
-  std::string line, to, platform, status;
+  std::string line, direction, platform;
   uint32_t departure = 0, real = 0;
 };
 
@@ -21,9 +20,6 @@ class ConnectionsTile : public tessera::Tile {
     width_ = c.width;
     height_ = c.height;
 
-    // A searchable Tessera choice is stored as {value, label}. Keep the
-    // label for the screen and pass the stable EFA stop ID to the journey API.
-    // The string fallback keeps tiles saved with the old free-text options usable.
     auto origin = c.options["origin"];
     if (origin.is<JsonObjectConst>()) {
       origin_ = origin["value"] | "";
@@ -43,22 +39,51 @@ class ConnectionsTile : public tessera::Tile {
     }
 
     count_ = c.options["count"] | 5;
-    row_h_ = std::max(ui::line_height(Font::TITLE), ui::line_height(Font::BODY)) + ui::px(5);
-    int available = std::max(1, (height_ - ui::line_height(Font::BODY)) / row_h_);
+    const int header_h = ui::line_height(Font::BODY) + ui::px(4);
+    row_h_ = std::max(ui::line_height(Font::TITLE), ui::line_height(Font::BODY)) + ui::px(4);
+    const int note_h = ui::line_height(Font::BODY);
+    const int available = std::max(1, (height_ - header_h - note_h) / row_h_);
     rows_.resize(std::min(count_, available));
+
+    // Four columns: train number, platform, actual vehicle destination, departure time.
+    const int line_w = std::max(ui::px(34), width_ * 22 / 100);
+    const int platform_w = std::max(ui::px(28), width_ * 14 / 100);
+    const int time_w = std::max(ui::px(42), width_ * 23 / 100);
+    col_x_[0] = 0;
+    col_x_[1] = line_w;
+    col_x_[2] = line_w + platform_w;
+    col_x_[3] = width_ - time_w;
+    col_w_[0] = line_w - ui::px(3);
+    col_w_[1] = platform_w - ui::px(3);
+    col_w_[2] = col_x_[3] - col_x_[2] - ui::px(3);
+    col_w_[3] = time_w;
+
+    const char *headers[4] = {
+      plugin_->text("column_line"), plugin_->text("column_platform"),
+      plugin_->text("column_direction"), plugin_->text("column_time")
+    };
+    for (int i = 0; i < 4; ++i) {
+      header_[i] = ui::label(c.parent, Font::BODY, theme::MUTED);
+      ui::set_text(header_[i], headers[i]);
+      lv_obj_set_size(header_[i], std::max(1, col_w_[i]), header_h);
+      lv_obj_set_pos(header_[i], col_x_[i], 0);
+      if (i == 3) lv_obj_set_style_text_align(header_[i], LV_TEXT_ALIGN_RIGHT, 0);
+    }
+
     for (size_t i = 0; i < rows_.size(); ++i) {
       Row r;
-      r.badge = ui::block(c.parent, theme::ACCENT);
-      r.line = ui::label(r.badge, Font::TITLE, theme::ON_ACCENT);
-      lv_obj_center(r.line);
-      r.route = ui::label(c.parent, Font::BODY, theme::INK);
-      r.time = ui::label(c.parent, Font::TITLE, theme::INK);
-      lv_obj_set_style_text_align(r.time, LV_TEXT_ALIGN_RIGHT, 0);
+      for (int col = 0; col < 4; ++col) {
+        r.cells[col] = ui::label(c.parent, col == 0 || col == 3 ? Font::TITLE : Font::BODY, theme::INK);
+        lv_obj_set_size(r.cells[col], std::max(1, col_w_[col]), row_h_);
+        lv_obj_set_pos(r.cells[col], col_x_[col], header_h + static_cast<int>(i) * row_h_);
+        if (col == 3) lv_obj_set_style_text_align(r.cells[col], LV_TEXT_ALIGN_RIGHT, 0);
+      }
       rows_[i] = r;
     }
+
     note_ = ui::label(c.parent, Font::BODY, theme::MUTED);
-    lv_obj_set_size(note_, width_, ui::line_height(Font::BODY));
-    lv_obj_set_pos(note_, 0, height_ - ui::line_height(Font::BODY));
+    lv_obj_set_size(note_, width_, note_h);
+    lv_obj_set_pos(note_, 0, height_ - note_h);
   }
 
   void on_state(JsonObjectConst data) override {
@@ -66,9 +91,8 @@ class ConnectionsTile : public tessera::Tile {
     for (JsonObjectConst item : data["items"].as<JsonArrayConst>()) {
       Connection c;
       c.line = item["line"] | "";
-      c.to = item["to"] | "";
+      c.direction = item["to"] | "";
       c.platform = item["platform"] | "";
-      c.status = item["status"] | "";
       c.departure = item["departure"] | 0u;
       c.real = item["real"] | 0u;
       if (c.departure) connections_.push_back(std::move(c));
@@ -85,15 +109,16 @@ class ConnectionsTile : public tessera::Tile {
     const char *why = origin_.empty() || destination_.empty() ? "configure"
                     : !wait_.empty() ? (wait_ == "failed" ? "failed" : "waiting")
                     : connections_.empty() ? "none" : nullptr;
+
     for (size_t i = 0; i < rows_.size(); ++i) {
       Row &r = rows_[i];
       if (why || i >= connections_.size()) {
-        place(r, "", "", "");
+        clear_row(r);
         continue;
       }
       const Connection &c = connections_[i];
       if (c.departure + 60 < now) {
-        place(r, "", "", "");
+        clear_row(r);
         continue;
       }
       std::string time = tessera::clock_text(c.real ? c.real : c.departure);
@@ -101,51 +126,37 @@ class ConnectionsTile : public tessera::Tile {
         int delay = static_cast<int>((c.real - c.departure) / 60);
         time += " +" + std::to_string(delay);
       }
-      std::string route = c.to;
-      if (!c.platform.empty()) route += " · Gl. " + c.platform;
-      place(r, c.line, route, time);
+      ui::set_text(r.cells[0], c.line);
+      ui::set_text(r.cells[1], c.platform);
+      ui::set_text(r.cells[2], c.direction);
+      ui::set_text(r.cells[3], time);
     }
+
     const std::string selected_route = origin_label_ + " → " + destination_label_;
     ui::set_text(note_, why ? plugin_->text(why)
                             : (stale_ ? plugin_->text("stale") : selected_route));
   }
 
   void on_theme() override {
+    for (auto *label : header_) if (label) ui::set_color(label, theme::MUTED);
     for (auto &r : rows_) {
-      lv_obj_set_style_bg_color(r.badge, ui::color(theme::ACCENT), 0);
-      ui::set_color(r.line, theme::ON_ACCENT);
-      ui::set_color(r.route, theme::INK);
-      ui::set_color(r.time, theme::INK);
+      for (auto *cell : r.cells) if (cell) ui::set_color(cell, theme::INK);
     }
     if (note_) ui::set_color(note_, theme::MUTED);
   }
 
  private:
-  struct Row { lv_obj_t *badge{}, *line{}, *route{}, *time{}; };
-  void place(Row &r, const std::string &line, const std::string &route,
-             const std::string &time) {
-    const bool shown = !line.empty();
-    lv_obj_set_style_opa(r.badge, shown ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
-    ui::set_text(r.line, line);
-    int y = static_cast<int>(&r - rows_.data()) * row_h_;
-    int badge_w = shown ? std::min(width_ / 3, ui::text_width(line, Font::TITLE) + ui::px(10)) : 1;
-    lv_obj_set_size(r.badge, badge_w, row_h_ - ui::px(2));
-    lv_obj_set_pos(r.badge, 0, y);
-    lv_obj_center(r.line);
-    int time_w = time.empty() ? 1 : ui::text_width(time, Font::TITLE) + ui::px(4);
-    ui::set_text(r.time, time);
-    lv_obj_set_size(r.time, time_w, row_h_);
-    lv_obj_set_pos(r.time, width_ - time_w, y);
-    ui::set_text(r.route, route);
-    int x = shown ? badge_w + ui::px(6) : 0;
-    lv_obj_set_size(r.route, std::max(1, width_ - x - time_w - ui::px(4)), row_h_);
-    lv_obj_set_pos(r.route, x, y);
+  struct Row { lv_obj_t *cells[4]{}; };
+  void clear_row(Row &r) {
+    for (auto *cell : r.cells) if (cell) ui::set_text(cell, "");
   }
 
   const tessera::Plugin *plugin_;
   int width_ = 0, height_ = 0, row_h_ = 0, count_ = 5;
+  int col_x_[4]{}, col_w_[4]{};
   std::string origin_, destination_, origin_label_, destination_label_, wait_;
   bool stale_ = false;
+  lv_obj_t *header_[4]{};
   std::vector<Row> rows_;
   std::vector<Connection> connections_;
   lv_obj_t *note_{};

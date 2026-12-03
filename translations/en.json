@@ -1,20 +1,26 @@
 {
-  "_meta": { "name": "English" },
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
     "configure": "Set origin and destination",
     "waiting": "Loading connections…",
     "failed": "Timetable service unavailable",
     "none": "No connections found",
-    "stale": "Showing last available data"
+    "stale": "Showing last available data",
+    "column_line": "Train",
+    "column_platform": "Track",
+    "column_direction": "Towards",
+    "column_time": "Time"
   },
   "app": {
     "name": "Deutsche Bahn Departures",
     "summary": "Live German public transport connections between two chosen stops.",
     "tile_name": "Connections",
     "origin": "From",
-    "origin_hint": "Type at least two characters and select a station from the list",
+    "origin_hint": "Search for a station or stop",
     "destination": "To",
-    "destination_hint": "Type at least two characters and select a station from the list",
+    "destination_hint": "Search for a destination station or stop",
     "count": "Connections",
     "count_hint": "How many upcoming connections to show",
     "max_changes": "Maximum changes",

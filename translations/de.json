@@ -1,20 +1,26 @@
 {
-  "_meta": { "name": "Deutsch" },
+  "_meta": {
+    "name": "Deutsch"
+  },
   "screen": {
     "configure": "Start und Ziel einstellen",
     "waiting": "Verbindungen werden geladen…",
     "failed": "Fahrplandienst nicht erreichbar",
     "none": "Keine Verbindungen gefunden",
-    "stale": "Zeige zuletzt verfügbare Daten"
+    "stale": "Zeige zuletzt verfügbare Daten",
+    "column_line": "Zug-Nr.",
+    "column_platform": "Gleis",
+    "column_direction": "Richtung",
+    "column_time": "Uhrzeit"
   },
   "app": {
     "name": "Deutsche Bahn Abfahrten",
     "summary": "Echtzeit-Verbindungen des deutschen Nah- und Fernverkehrs zwischen zwei Haltestellen.",
     "tile_name": "Verbindungen",
     "origin": "Abfahrtsort",
-    "origin_hint": "Mindestens zwei Buchstaben eingeben und einen Bahnhof aus der Liste auswählen",
+    "origin_hint": "Bahnhof oder Haltestelle suchen, z. B. Essen Hbf",
     "destination": "Zielort",
-    "destination_hint": "Mindestens zwei Buchstaben eingeben und einen Bahnhof aus der Liste auswählen",
+    "destination_hint": "Zielbahnhof oder Haltestelle suchen",
     "count": "Verbindungen",
     "count_hint": "Anzahl der anzuzeigenden nächsten Verbindungen",
     "max_changes": "Maximale Umstiege",

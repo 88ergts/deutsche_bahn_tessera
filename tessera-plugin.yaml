@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.2.0
+version: 0.3.0
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -44,8 +44,8 @@ fetch:
     map:
       items: "$.journeys[*].legs[0]"
       fields:
-        line: transportation.name
-        to: destination.name
+        line: transportation.disassembledName
+        to: transportation.destination.name
         departure: { path: origin.departureTimePlanned, as: epoch, tz: Europe/Berlin }
         real: { path: origin.departureTimeEstimated, as: epoch, tz: Europe/Berlin }
         platform: origin.properties.platformName

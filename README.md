@@ -4,28 +4,29 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 
 ## Features
 
-- Station search/autocomplete in the Tessera tile editor in Home Assistant (not on the ESP display).
-- The editor stores the selected EFA stop ID and display label; the trip planner receives the stable stop ID.
-- Upcoming connections with line, first-leg destination, departure time, estimated real-time departure (when EFA supplies it), delay and platform.
-- Refreshes the timetable every 60 seconds.
+- Searchable origin and destination station selection in the Tessera app.
+- Four-column departure table: **Zug-Nr.**, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**.
+- Refreshes timetable data every 60 seconds.
 - Supports direct connections (`Maximum changes = 0`) or connections with transfers.
-
-## Data source and limitations
-
-The plugin uses the EFA rapidJSON StopFinder (`XML_STOPFINDER_REQUEST`) to search for stations and the EFA rapidJSON journey-planner endpoint (`XML_TRIP_REQUEST2`) for connections. Search requests are initiated by the Tessera editor as the user types. The ESP display does not perform station autocomplete. The plugin displays the first public-transport leg of each journey; full leg-by-leg details are not included.
-
-EFA is an external service. Its endpoint and response schema may change, and real-time fields depend on the data supplied for a journey. This package has not been built against your particular Tessera/Home Assistant installation; verify the plugin build and test a station search after installing it.
 
 ## Installation
 
-1. Extract this folder into `/config/tessera-plugins/deutsche_bahn/` in Home Assistant, replacing the existing plugin files.
-2. In Tessera, refresh/reload the local plugins and rebuild the plugin if requested.
-3. Edit the Connections tile. In **Abfahrtsort** and **Zielort**, type at least two letters and select the correct station from the suggestions.
-4. Save the tile and verify that connections load.
+1. Copy this folder to `/config/tessera-plugins/deutsche_bahn/` in Home Assistant.
+2. Reload local plugins in Tessera and build the plugin.
+3. Add the **Connections** tile in Layout.
+4. Select origin and destination stations using the search fields.
+
+## Data note
+
+The direction is read from `transportation.destination.name`, the destination of the actual public-transport service, rather than the destination of the requested journey. The displayed train identifier uses `transportation.disassembledName` (for example `S3`).
 
 ## Privacy
 
-The station search terms are sent to `www.efa.de` while typing. The selected EFA stop IDs are sent to the same host to retrieve timetable data. No credentials or API key are used. The plugin does not communicate with Home Assistant entities or any other host.
+The selected origin and destination stop IDs are sent to `www.efa.de`. No credentials or API key are used.
+
+## Limitations
+
+EFA may omit platform or realtime data for individual departures. The table's readability depends on the available tile size. The external API may change.
 
 ## License
 
