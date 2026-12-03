@@ -28,9 +28,10 @@ tiles:
       - { id: destination, kind: text, label: destination, hint: destination_hint }
       - { id: count, kind: number, min: 1, max: 8, step: 1, default: 5, label: count, hint: count_hint }
       - { id: max_changes, kind: number, min: 0, max: 8, step: 1, default: 5, label: max_changes, hint: max_changes_hint }
+
 fetch:
   - id: connections
-    url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=stop&name_origin={origin}&type_destination=stop&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips=8&allInterchangesAsLegs=1&ptOptionsActive=1&itOptionsActive=1&maxChanges={max_changes}&inclMOT_0=true&inclMOT_1=true&inclMOT_2=true&inclMOT_3=true&inclMOT_4=true&inclMOT_5=true&inclMOT_6=true&inclMOT_7=true&inclMOT_8=true&inclMOT_9=true&inclMOT_10=true&inclMOT_11=true&inclMOT_12=true&inclMOT_13=true&inclMOT_14=true&inclMOT_15=true&inclMOT_16=true&inclMOT_17=true&inclMOT_18=true&inclMOT_19=true&inclMOT_20=true"
+    url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=stop&name_origin={origin}&type_destination=stop&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips={count}&allInterchangesAsLegs=1&ptOptionsActive=1&itOptionsActive=1&maxChanges={max_changes}"
     every: 60s
     map:
       items: "$.journeys[*].legs[0]"
