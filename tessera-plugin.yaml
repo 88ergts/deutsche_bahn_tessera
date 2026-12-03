@@ -1,6 +1,6 @@
 id: deutsche_bahn
-version: 0.4.15
-api: "0.24"
+version: 0.4.16
+api: "0.26"
 icon: train
 maintainer: local-user
 license: MIT
@@ -16,10 +16,13 @@ tiles:
     icon: train
     sizes: { min: 1x1, max: 8x8 }
     memory: 1800
-    domains: [sensor]
-    attributes: [lines, departure_times, real_times, platforms, durations, transfers, problems, sources]
+    from_device: true
     example: tile_example
-    preview: { title: "{name}" }
     options:
+      - { id: connection_1, kind: entity, domains: [sensor], matches: [verbindung_1], attributes: [route, line, departure_time, departure_time_real, departure_platform, duration, transfers, problems, source], label: connection_1 }
+      - { id: connection_2, kind: entity, domains: [sensor], matches: [verbindung_2], attributes: [route, line, departure_time, departure_time_real, departure_platform, duration, transfers, problems, source], label: connection_2 }
+      - { id: connection_3, kind: entity, domains: [sensor], matches: [verbindung_3], attributes: [route, line, departure_time, departure_time_real, departure_platform, duration, transfers, problems, source], label: connection_3 }
+      - { id: connection_4, kind: entity, domains: [sensor], matches: [verbindung_4], attributes: [route, line, departure_time, departure_time_real, departure_platform, duration, transfers, problems, source], label: connection_4 }
+      - { id: connection_5, kind: entity, domains: [sensor], matches: [verbindung_5], attributes: [route, line, departure_time, departure_time_real, departure_platform, duration, transfers, problems, source], label: connection_5 }
       - { id: count, kind: number, min: 1, max: 5, step: 1, default: 5, label: count, hint: count_hint }
       - { id: future_hours, kind: number, min: 1, max: 24, step: 1, default: 6, label: future_hours, hint: future_hours_hint }

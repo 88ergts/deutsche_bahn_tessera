@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.16
+- Uses Tessera's device picker to select one DB Info route device; the five matching connection sensors are filled automatically.
+- Reads the five entity options independently, preserving one tile per route and up to five departures per route.
+- Adds a small DB Info sensor patch that exposes route fields under Tessera-compatible attribute names.
+
 ## 0.4.15
 - Fixes ESPHome compilation by declaring the tile's font members and using supported Tessera theme colors.
 - Gives transit badges explicit LVGL colors and removes an undeducible `auto` return type.

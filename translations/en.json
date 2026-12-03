@@ -1,7 +1,7 @@
 {
   "_meta": {"name": "English"},
   "screen": {
-    "select_route": "Choose a DB Info route sensor",
+    "select_route": "Choose a DB Info device",
     "waiting": "Loading journeys…",
     "failed": "DB Info data unavailable",
     "none": "No matching journeys found",
@@ -19,6 +19,11 @@
     "count_hint": "Show up to five journeys for this route",
     "future_hours": "Look-ahead window (hours)",
     "future_hours_hint": "Show departures within this time window",
-    "tile_example": "Choose a DB Info route"
+    "tile_example": "Choose a DB Info device",
+    "connection_1": "Connection 1",
+    "connection_2": "Connection 2",
+    "connection_3": "Connection 3",
+    "connection_4": "Connection 4",
+    "connection_5": "Connection 5"
   }
 }

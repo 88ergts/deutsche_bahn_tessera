@@ -1,31 +1,32 @@
 # Deutsche Bahn Abfahrten für Tessera
 
-Das Plugin zeigt bis zu fünf Verbindungen aus der Home-Assistant-Integration [DB Info](https://github.com/EiS94/db_info) an. Jede Tessera-Kachel wählt ihren eigenen Routen-Sensor. Du kannst daher mehrere verschiedene DB-Info-Routen in getrennten Kacheln anzeigen.
+Das Plugin zeigt bis zu fünf Abfahrten aus der Home-Assistant-Integration [DB Info](https://github.com/EiS94/db_info) in einer Tessera-Kachel an. Jede Kachel ist an genau ein DB-Info-Gerät gebunden. Die fünf Sensoren „Verbindung 1“ bis „Verbindung 5“ dieses Geräts werden automatisch den fünf Verbindungsfeldern zugeordnet. Damit lassen sich mehrere Routen in getrennten Kacheln anzeigen.
 
-Die Darstellung orientiert sich an der DB Info Card: kompakte Zeilen, farbige Zug-Kennzeichnungen, Gleis, Dauer, Umstiege und die aktuelle Abfahrtszeit. Bei Verspätung zeigt die Kachel die prognostizierte Zeit und die Abweichung. Das Layout skaliert bis 8×8 und zeigt abhängig von der Kachelgröße mehrere Abfahrten derselben Route. Jede Kachel kann zugleich eine andere Route verwenden.
+Das Layout orientiert sich an der DB Info Card: farbige Zug-Kennzeichnungen, Gleis, Dauer, Umstiege und Abfahrtszeit. Bei Verspätungen zeigt es die prognostizierte Zeit und die Abweichung. Das Layout skaliert bis 8×8. Anzahl der Abfahrten und Vorschauzeitraum lassen sich je Kachel einstellen.
 
-## Datenquelle vorbereiten
+## Kompatibilität
 
-DB Info stellt je Route fünf Sensoren bereit, deren Attribute Namen mit Leerzeichen enthalten. Tessera kann aus Sicherheits- und Größenlimits nur ausdrücklich benannte, normalisierte Entitätsattribute lesen. Deshalb erzeugt diese Vorlage je DB-Info-Route einen kleinen Template-Sensor mit gleichnamigen Listen für die fünf Verbindungen.
+Die Geräteauswahl verwendet Tessera-Manifest-API 0.26 (`from_device`). Diese Funktion ist in Tessera ab API 0.26 enthalten. Tessera 0.4.112 verwendet API 0.29 und unterstützt sie daher.
 
-1. Installiere und richte die DB Info-Integration ein. Sie erzeugt fünf Sensoren je Route, normalerweise mit Endungen `_verbindung_1` bis `_verbindung_5`.
-2. Kopiere [`home_assistant/db_info_route_template.yaml`](home_assistant/db_info_route_template.yaml) in deine Home-Assistant-Konfiguration.
-3. Ersetze die fünf Beispiel-Entity-IDs durch die IDs der Sensoren einer Route. Benenne den Template-Sensor passend zur Route. Erstelle einen solchen Template-Sensor pro Route, die du auf Tessera anzeigen möchtest.
-4. Lade die Template-Entitäten in Home Assistant neu.
+DB Info liefert einige Attribute mit Leerzeichen und Großbuchstaben, etwa „Departure Time“ und „Name“. Tessera kann Attribute nur über normalisierte Namen wie `departure_time` und `line` anfordern. Die mitgelieferte Datei `home_assistant/db_info_sensor_aliases/sensor.py` ergänzt solche Aliase, bewahrt aber die ursprünglichen DB-Info-Attribute. Ohne diese Ergänzung kann Tessera zwar die Sensoren auswählen, aber nicht alle Tabellenwerte lesen.
 
-## Tessera
+## DB Info vorbereiten
 
-1. Kopiere diesen Ordner nach `/config/tessera-plugins/deutsche_bahn/`.
-2. Installiere bzw. baue das Plugin in Tessera neu.
-3. Füge pro Route eine **Verbindungen**-Kachel hinzu.
-4. Wähle im Kachel-Inspektor den passenden Template-Sensor **DB Info Tessera – …** aus. Jede Kachel kann einen anderen Route-Sensor verwenden.
-5. Stelle Zahl der Abfahrten und den Zeitraum in die Zukunft für jede Kachel separat ein.
+1. Installiere und richte die DB Info-Integration ein. Pro Route legt sie ein Gerät mit fünf Sensoren „Verbindung 1“ bis „Verbindung 5“ an.
+2. Sichere die vorhandene Datei `custom_components/db_info/sensor.py`.
+3. Ersetze sie durch die mitgelieferte `home_assistant/db_info_sensor_aliases/sensor.py`.
+4. Starte Home Assistant neu. Prüfe bei einem Sensor der Route, dass neben den bisherigen Attributen auch `route`, `line`, `departure_time`, `departure_time_real`, `departure_platform`, `duration`, `transfers`, `problems` und `source` vorhanden sind.
 
-Tessera liest nur die normalisierten Attribute des ausgewählten Template-Sensors. Es fragt selbst keine externe Fahrplan-API ab und benötigt keinen DB-API-Schlüssel.
+## Tessera einrichten
 
-## Template-Sensor
+1. Kopiere den Ordner `deutsche_bahn` nach `/config/tessera-plugins/deutsche_bahn/`.
+2. Installiere oder baue das Plugin mit Tessera neu.
+3. Füge eine **Verbindungen**-Kachel hinzu.
+4. Wähle im Feld **DB-Info-Gerät auswählen** das Gerät der Route, zum Beispiel **Home -> Essen Hbf**. Tessera setzt daraufhin die fünf Sensoren Verbindung 1 bis Verbindung 5 ein. Du musst keinen einzelnen Verbindungssensor als Gerät auswählen.
+5. Stelle Zahl der Abfahrten und den Zeitraum in die Zukunft für diese Kachel ein.
+6. Wiederhole die Schritte für jede weitere Route. Jede Kachel erhält das passende DB-Info-Gerät.
 
-Die mitgelieferte YAML-Datei enthält ein vollständiges Beispiel. Sie baut `lines`, `departure_times`, `real_times`, `platforms`, `durations`, `transfers`, `problems` und `sources` aus den fünf DB-Info-Sensoren. Details der Route werden nicht als große JSON-Blöcke an Tessera gesendet.
+Das Plugin fragt keine externe Fahrplan-API ab und benötigt keinen zusätzlichen API-Schlüssel. Die Verbindungssensoren und ihre Werte kommen aus DB Info.
 
 ## Lizenz
 

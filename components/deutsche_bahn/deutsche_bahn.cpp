@@ -116,35 +116,32 @@ class ConnectionsTile : public tessera::Tile {
   }
 
   void on_state(JsonObjectConst data) override {
-    const JsonObjectConst attributes = data["attributes"].as<JsonObjectConst>();
-    const char *incoming_wait = data["wait"] | "";
-    if (!attributes || incoming_wait[0]) {
-      wait_ = incoming_wait[0] ? incoming_wait : "not_filled";
-      route_name_ = data["name"] | "";
-      connections_.clear();
-      return;
-    }
-
-    route_name_ = data["name"] | "";
     connections_.clear();
-    const JsonArrayConst lines = attributes["lines"].as<JsonArrayConst>();
-    const JsonArrayConst planned = attributes["departure_times"].as<JsonArrayConst>();
-    const JsonArrayConst realtime = attributes["real_times"].as<JsonArrayConst>();
-    const JsonArrayConst platforms = attributes["platforms"].as<JsonArrayConst>();
-    const JsonArrayConst durations = attributes["durations"].as<JsonArrayConst>();
-    const JsonArrayConst transfers = attributes["transfers"].as<JsonArrayConst>();
-    const JsonArrayConst problems = attributes["problems"].as<JsonArrayConst>();
-    const JsonArrayConst sources = attributes["sources"].as<JsonArrayConst>();
+    route_name_.clear();
+    wait_.clear();
+    const JsonObjectConst entities = data["entities"].as<JsonObjectConst>();
+    const char *entity_options[5] = {"connection_1", "connection_2", "connection_3", "connection_4", "connection_5"};
     for (size_t i = 0; i < 5; ++i) {
+      const JsonObjectConst entity = entities[entity_options[i]].as<JsonObjectConst>();
+      if (!entity) continue;
+      const JsonObjectConst attributes = entity["attributes"].as<JsonObjectConst>();
+      if (!attributes) continue;
       Connection c;
-      c.line = lines[i] | "";
-      c.departure = planned[i] | 0u;
-      c.real = realtime[i] | 0u;
-      c.platform = platforms[i] | "";
-      c.duration = durations[i] | "";
-      c.transfers = transfers[i] | 0;
-      c.problem = problems[i] | "";
-      c.source = sources[i] | "";
+      const char *route = attributes["route"] | "";
+      if (route[0]) route_name_ = route;
+      if (route_name_.empty()) {
+        std::string entity_name = entity["name"] | "";
+        const size_t suffix = entity_name.find(" Verbindung ");
+        if (suffix != std::string::npos) route_name_ = entity_name.substr(0, suffix);
+      }
+      c.line = attributes["line"] | "";
+      c.departure = attributes["departure_time"] | 0u;
+      c.real = attributes["departure_time_real"] | 0u;
+      c.platform = attributes["departure_platform"] | "";
+      c.duration = attributes["duration"] | "";
+      c.transfers = attributes["transfers"] | 0;
+      c.problem = attributes["problems"] | "";
+      c.source = attributes["source"] | "";
       if (c.departure) connections_.push_back(std::move(c));
     }
     std::sort(connections_.begin(), connections_.end(), [](const Connection &a, const Connection &b) {
@@ -152,7 +149,7 @@ class ConnectionsTile : public tessera::Tile {
       const uint32_t bt = b.real ? b.real : b.departure;
       return at < bt;
     });
-    wait_.clear();
+    if (connections_.empty()) wait_ = "not_filled";
   }
 
   void on_tick(uint32_t now) override {

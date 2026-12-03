@@ -1,7 +1,7 @@
 {
   "_meta": {"name": "Deutsch"},
   "screen": {
-    "select_route": "DB-Info-Routen-Sensor auswählen",
+    "select_route": "DB-Info-Gerät auswählen",
     "waiting": "Fahrten werden geladen…",
     "failed": "DB-Info-Daten nicht verfügbar",
     "none": "Keine passenden Fahrten gefunden",
@@ -19,6 +19,11 @@
     "count_hint": "Bis zu fünf Fahrten dieser Route darstellen",
     "future_hours": "Zeitraum in die Zukunft (Stunden)",
     "future_hours_hint": "Nur Abfahrten innerhalb dieses Zeitraums anzeigen",
-    "tile_example": "DB-Info-Route auswählen"
+    "tile_example": "DB-Info-Gerät auswählen",
+    "connection_1": "Verbindung 1",
+    "connection_2": "Verbindung 2",
+    "connection_3": "Verbindung 3",
+    "connection_4": "Verbindung 4",
+    "connection_5": "Verbindung 5"
   }
 }
