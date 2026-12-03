@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+- Allows tile sizes up to 8x8 cells (full 8x8 display grid).
+- Scales table typography and row height with the tile's grid footprint.
+- Uses the larger fixed screen fonts on larger tiles and smaller fonts on compact tiles.
+
+## 0.3.2
+- Increased table header and row text size for better readability.
+- Increased row spacing and adjusted column widths for the larger typography.
+
 ## 0.3.1
 - Restored the colored train-number badge in the first table column.
 - Restored the EFA `transportation.name` field for reliable train labels.

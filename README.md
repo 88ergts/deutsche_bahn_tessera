@@ -4,6 +4,9 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 
 ## Features
 
+- Tile can grow up to 8x8 cells, including a full 8x8 display.
+- Typography and row spacing adapt to the selected tile size.
+
 - Searchable origin and destination station selection in the Tessera app.
 - Four-column departure table: colored **Zug-Nr.** badge, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**.
 - Refreshes timetable data every 60 seconds.

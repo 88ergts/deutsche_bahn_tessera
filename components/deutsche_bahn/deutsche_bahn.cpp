@@ -39,16 +39,32 @@ class ConnectionsTile : public tessera::Tile {
     }
 
     count_ = c.options["count"] | 5;
-    const int header_h = ui::line_height(Font::BODY) + ui::px(4);
-    row_h_ = std::max(ui::line_height(Font::TITLE), ui::line_height(Font::BODY)) + ui::px(4);
+
+    // Scale typography with the tile's negotiated grid footprint.
+    // Font sizes are fixed by the screen; choose the largest sensible
+    // pair for the available columns and rows.
+    const bool large_tile = c.columns >= 6 && c.rows >= 5;
+    const bool medium_tile = c.columns >= 4 && c.rows >= 3;
+    const Font data_font = large_tile ? Font::VALUE
+                           : medium_tile ? Font::HEADLINE
+                                         : Font::TITLE;
+    const Font secondary_font = large_tile ? Font::HEADLINE
+                                : medium_tile ? Font::TITLE
+                                              : Font::BODY_LARGE;
+    const Font header_font = large_tile ? Font::TITLE
+                             : medium_tile ? Font::BODY_LARGE
+                                           : Font::BODY;
+
+    const int header_h = ui::line_height(header_font) + ui::px(6);
+    row_h_ = ui::line_height(data_font) + ui::px(8);
     const int note_h = ui::line_height(Font::BODY);
     const int available = std::max(1, (height_ - header_h - note_h) / row_h_);
     rows_.resize(std::min(count_, available));
 
     // Four columns: train number, platform, actual vehicle destination, departure time.
-    const int line_w = std::max(ui::px(34), width_ * 22 / 100);
-    const int platform_w = std::max(ui::px(28), width_ * 14 / 100);
-    const int time_w = std::max(ui::px(42), width_ * 23 / 100);
+    const int line_w = std::max(ui::px(42), width_ * 23 / 100);
+    const int platform_w = std::max(ui::px(34), width_ * 14 / 100);
+    const int time_w = std::max(ui::px(50), width_ * 24 / 100);
     col_x_[0] = 0;
     col_x_[1] = line_w;
     col_x_[2] = line_w + platform_w;
@@ -63,7 +79,7 @@ class ConnectionsTile : public tessera::Tile {
       plugin_->text("column_direction"), plugin_->text("column_time")
     };
     for (int i = 0; i < 4; ++i) {
-      header_[i] = ui::label(c.parent, Font::BODY, theme::MUTED);
+      header_[i] = ui::label(c.parent, header_font, theme::MUTED);
       ui::set_text(header_[i], headers[i]);
       lv_obj_set_size(header_[i], std::max(1, col_w_[i]), header_h);
       lv_obj_set_pos(header_[i], col_x_[i], 0);
@@ -74,13 +90,13 @@ class ConnectionsTile : public tessera::Tile {
       Row r;
       // Restore the colored train badge from v0.2.0, now inside column one.
       r.badge = ui::block(c.parent, theme::ACCENT);
-      r.cells[0] = ui::label(r.badge, Font::TITLE, theme::ON_ACCENT);
+      r.cells[0] = ui::label(r.badge, data_font, theme::ON_ACCENT);
       lv_obj_set_size(r.badge, std::max(1, col_w_[0]), row_h_ - ui::px(2));
       lv_obj_set_pos(r.badge, col_x_[0], header_h + static_cast<int>(i) * row_h_);
       lv_obj_center(r.cells[0]);
 
       for (int col = 1; col < 4; ++col) {
-        r.cells[col] = ui::label(c.parent, col == 3 ? Font::TITLE : Font::BODY, theme::INK);
+        r.cells[col] = ui::label(c.parent, col == 3 || col == 0 ? data_font : secondary_font, theme::INK);
         lv_obj_set_size(r.cells[col], std::max(1, col_w_[col]), row_h_);
         lv_obj_set_pos(r.cells[col], col_x_[col], header_h + static_cast<int>(i) * row_h_);
         if (col == 3) lv_obj_set_style_text_align(r.cells[col], LV_TEXT_ALIGN_RIGHT, 0);
