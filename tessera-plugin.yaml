@@ -44,7 +44,7 @@ fetch:
     map:
       items: "$.journeys[*].legs[0]"
       fields:
-        line: transportation.disassembledName
+        line: transportation.name
         to: transportation.destination.name
         departure: { path: origin.departureTimePlanned, as: epoch, tz: Europe/Berlin }
         real: { path: origin.departureTimeEstimated, as: epoch, tz: Europe/Berlin }

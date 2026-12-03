@@ -72,8 +72,15 @@ class ConnectionsTile : public tessera::Tile {
 
     for (size_t i = 0; i < rows_.size(); ++i) {
       Row r;
-      for (int col = 0; col < 4; ++col) {
-        r.cells[col] = ui::label(c.parent, col == 0 || col == 3 ? Font::TITLE : Font::BODY, theme::INK);
+      // Restore the colored train badge from v0.2.0, now inside column one.
+      r.badge = ui::block(c.parent, theme::ACCENT);
+      r.cells[0] = ui::label(r.badge, Font::TITLE, theme::ON_ACCENT);
+      lv_obj_set_size(r.badge, std::max(1, col_w_[0]), row_h_ - ui::px(2));
+      lv_obj_set_pos(r.badge, col_x_[0], header_h + static_cast<int>(i) * row_h_);
+      lv_obj_center(r.cells[0]);
+
+      for (int col = 1; col < 4; ++col) {
+        r.cells[col] = ui::label(c.parent, col == 3 ? Font::TITLE : Font::BODY, theme::INK);
         lv_obj_set_size(r.cells[col], std::max(1, col_w_[col]), row_h_);
         lv_obj_set_pos(r.cells[col], col_x_[col], header_h + static_cast<int>(i) * row_h_);
         if (col == 3) lv_obj_set_style_text_align(r.cells[col], LV_TEXT_ALIGN_RIGHT, 0);
@@ -127,6 +134,7 @@ class ConnectionsTile : public tessera::Tile {
         time += " +" + std::to_string(delay);
       }
       ui::set_text(r.cells[0], c.line);
+      lv_obj_set_style_opa(r.badge, LV_OPA_COVER, 0);
       ui::set_text(r.cells[1], c.platform);
       ui::set_text(r.cells[2], c.direction);
       ui::set_text(r.cells[3], time);
@@ -140,15 +148,18 @@ class ConnectionsTile : public tessera::Tile {
   void on_theme() override {
     for (auto *label : header_) if (label) ui::set_color(label, theme::MUTED);
     for (auto &r : rows_) {
-      for (auto *cell : r.cells) if (cell) ui::set_color(cell, theme::INK);
+      if (r.badge) lv_obj_set_style_bg_color(r.badge, ui::color(theme::ACCENT), 0);
+      if (r.cells[0]) ui::set_color(r.cells[0], theme::ON_ACCENT);
+      for (int i = 1; i < 4; ++i) if (r.cells[i]) ui::set_color(r.cells[i], theme::INK);
     }
     if (note_) ui::set_color(note_, theme::MUTED);
   }
 
  private:
-  struct Row { lv_obj_t *cells[4]{}; };
+  struct Row { lv_obj_t *badge{}; lv_obj_t *cells[4]{}; };
   void clear_row(Row &r) {
     for (auto *cell : r.cells) if (cell) ui::set_text(cell, "");
+    if (r.badge) lv_obj_set_style_opa(r.badge, LV_OPA_TRANSP, 0);
   }
 
   const tessera::Plugin *plugin_;

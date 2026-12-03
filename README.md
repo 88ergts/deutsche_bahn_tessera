@@ -5,7 +5,7 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 ## Features
 
 - Searchable origin and destination station selection in the Tessera app.
-- Four-column departure table: **Zug-Nr.**, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**.
+- Four-column departure table: colored **Zug-Nr.** badge, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**.
 - Refreshes timetable data every 60 seconds.
 - Supports direct connections (`Maximum changes = 0`) or connections with transfers.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+- Restored the colored train-number badge in the first table column.
+- Restored the EFA `transportation.name` field for reliable train labels.
+
 ## 0.3.0
 - Redesigned the connections tile as a four-column departure table.
 - Shows line, platform, actual vehicle destination and departure time.
