@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.10
+version: 0.4.11
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -38,7 +38,7 @@ fetch:
       label: name
 
   - id: connections
-    url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=stop&name_origin={origin}&type_destination=stop&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips=4&allInterchangesAsLegs=1&ptOptionsActive=1&maxChanges=2&deleteAssignedStops_origin=1&deleteAssignedStops_destination=1&genC=0&genP=0&genMaps=0"
+    url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=any&name_origin={origin}&type_destination=any&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips=4&allInterchangesAsLegs=1&ptOptionsActive=1&maxChanges=2&deleteAssignedStops_origin=1&deleteAssignedStops_destination=1&genC=0&genP=0&genMaps=0"
     every: 60s
     map:
       items: "$.journeys[*]"

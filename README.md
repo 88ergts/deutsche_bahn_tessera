@@ -31,7 +31,7 @@ EFA returns a journey as an ordered list of legs. The plugin keeps each journey 
 
 ## Privacy
 
-The selected origin and destination stop IDs are sent to `www.efa.de`. No credentials or API key are used.
+The selected origin and destination stop IDs are sent to `www.efa.de` using EFA's global-ID input format. No credentials or API key are used.
 
 ## Icon implementation
 

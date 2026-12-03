@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.11
+- Sends selected EFA global stop IDs with `type_origin=any` and `type_destination=any`, as required by the EFA point-ID format.
+
 ## 0.4.10
 - Prevents oversized EFA journey responses by disabling coordinate sequences, path descriptions and generated maps, which the tile does not use.
 - Requests only the selected origin and destination stops, without nearby assigned stops.
