@@ -16,7 +16,7 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 - Searchable origin and destination station selection in the Tessera app.
 - Four-column departure table: colored **Zug-Nr.** badge, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**. All four values use the same tile-scaled font size.
 - Refreshes timetable data every 60 seconds.
-- Supports direct connections (`Maximum changes = 0`) or connections with transfers.
+- Supports direct connections (`Maximum changes = 0`) or connections with up to four changes. Transfer journeys show the sequence of train numbers (for example `S1+RE42+RB33`) and the selected destination.
 
 ## Installation
 
@@ -27,7 +27,7 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 
 ## Data note
 
-The direction is read from `transportation.destination.name`, the destination of the actual public-transport service, rather than the destination of the requested journey. The displayed train identifier uses `transportation.disassembledName` (for example `S3`).
+EFA returns a journey as an ordered list of legs. The plugin keeps each journey together, reads the departure and platform from its first leg, and displays the vehicle numbers of its successive legs. The direction column shows the selected destination, including for journeys with transfers.
 
 ## Privacy
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.5
+- Keeps each EFA journey together and shows the train numbers of its successive legs, instead of treating its first leg as the whole connection.
+- Shows the selected destination as the direction for each complete journey.
+- Limits the selectable number of changes to four so the route display can represent the full sequence.
+
 ## 0.4.4
 - Replaces the route icon with the plain-text separator `->` between the selected origin and destination.
 

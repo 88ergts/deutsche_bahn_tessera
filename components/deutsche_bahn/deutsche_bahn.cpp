@@ -149,12 +149,18 @@ class ConnectionsTile : public tessera::Tile {
     connections_.clear();
     for (JsonObjectConst item : data["items"].as<JsonArrayConst>()) {
       Connection c;
-      c.line = item["line"] | "";
-      c.direction = item["to"] | "";
+      const char *line_keys[] = {"line0", "line1", "line2", "line3", "line4"};
+      for (const char *key : line_keys) {
+        const char *part = item[key] | "";
+        if (!part[0]) continue;
+        if (!c.line.empty()) c.line += "+";
+        c.line += part;
+      }
+      c.direction = destination_label_;
       c.platform = item["platform"] | "";
       c.departure = item["departure"] | 0u;
       c.real = item["real"] | 0u;
-      if (c.departure) connections_.push_back(std::move(c));
+      if (c.departure && !c.line.empty()) connections_.push_back(std::move(c));
     }
     std::sort(connections_.begin(), connections_.end(),
               [](const Connection &a, const Connection &b) {

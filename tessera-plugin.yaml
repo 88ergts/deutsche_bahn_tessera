@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.4
+version: 0.4.5
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -28,7 +28,7 @@ tiles:
       - { id: destination, kind: choice, options_from: stations, search: true, label: destination, hint: destination_hint }
       - { id: count, kind: number, min: 1, max: 12, step: 1, default: 8, label: count, hint: count_hint }
       - { id: future_hours, kind: number, min: 1, max: 24, step: 1, default: 6, label: future_hours, hint: future_hours_hint }
-      - { id: max_changes, kind: number, min: 0, max: 8, step: 1, default: 5, label: max_changes, hint: max_changes_hint }
+      - { id: max_changes, kind: number, min: 0, max: 4, step: 1, default: 4, label: max_changes, hint: max_changes_hint }
 
 fetch:
   - id: stations
@@ -43,13 +43,15 @@ fetch:
     url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=stop&name_origin={origin}&type_destination=stop&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips={count}&allInterchangesAsLegs=1&ptOptionsActive=1&itOptionsActive=1&maxChanges={max_changes}"
     every: 60s
     map:
-      items: "$.journeys[*].legs[0]"
+      items: "$.journeys[*]"
       fields:
-        line: transportation.name
-        to: transportation.destination.name
-        departure: { path: origin.departureTimePlanned, as: epoch, tz: Europe/Berlin }
-        real: { path: origin.departureTimeEstimated, as: epoch, tz: Europe/Berlin }
-        platform: origin.properties.platformName
-        status: transportation.product.name
+        line0: legs[0].transportation.number
+        line1: legs[1].transportation.number
+        line2: legs[2].transportation.number
+        line3: legs[3].transportation.number
+        line4: legs[4].transportation.number
+        departure: { path: legs[0].origin.departureTimePlanned, as: epoch, tz: Europe/Berlin }
+        real: { path: legs[0].origin.departureTimeEstimated, as: epoch, tz: Europe/Berlin }
+        platform: legs[0].origin.properties.platformName
       sort: departure
       limit: 12
