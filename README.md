@@ -37,7 +37,7 @@ The selected origin and destination stop IDs are sent to `www.efa.de`. No creden
 
 The route title uses the ASCII text `->` between separate origin and destination labels, so it does not depend on an icon font.
 
-The look-ahead option filters the returned, time-sorted EFA departures against the screen clock. Station searches cap EFA results at 20, and connection requests ask for at most four journeys with up to two changes. These limits prevent Tessera's 64 KB fetch-response cap from rejecting broad replies. The number visible at once also depends on the tile's height.
+The look-ahead option filters the returned, time-sorted EFA departures against the screen clock. Station searches cap EFA results at 20. Connection requests ask for at most four journeys with up to two changes, exclude nearby assigned stops, and disable coordinate sequences, path descriptions and maps that the tile does not use. These limits keep EFA replies smaller than Tessera's 64 KB fetch-response cap. The number visible at once also depends on the tile's height.
 
 ## Limitations
 
