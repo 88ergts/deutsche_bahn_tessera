@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.4
+- Replaces the route icon with the plain-text separator `->` between the selected origin and destination.
+
 ## 0.4.3
 - Places the supported route arrow between separate origin and destination labels.
 - Adds a configurable 1–24 hour look-ahead window for displayed departures (default: 6 hours).

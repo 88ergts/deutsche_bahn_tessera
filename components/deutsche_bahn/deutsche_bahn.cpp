@@ -75,10 +75,9 @@ class ConnectionsTile : public tessera::Tile {
     col_w_[2] = col_x_[3] - col_x_[2] - ui::px(3);
     col_w_[3] = time_w;
 
-    // Tessera's supported MDI glyph for "arrow right bold outline" (U+F09C2).
-    // Keep it between separately measured start and destination labels.
-    const std::string arrow = ui::icon(0xF09C2);
-    const int icon_width = std::max(ui::px(18), ui::text_width(arrow, Font::ICON));
+    // Keep the ASCII route separator between separately measured station labels.
+    const std::string arrow = "->";
+    const int icon_width = std::max(ui::px(18), ui::text_width(arrow, data_font));
     const int route_gap = ui::px(5);
     const int route_text_space = std::max(2, width_ - icon_width - 2 * route_gap);
     const int start_text_width = std::max(1, ui::text_width(origin_label_, data_font));
@@ -92,7 +91,7 @@ class ConnectionsTile : public tessera::Tile {
     lv_obj_set_size(route_start_, start_width, route_h);
     lv_obj_set_pos(route_start_, 0, 0);
 
-    route_icon_ = ui::label(c.parent, Font::ICON, theme::INK);
+    route_icon_ = ui::label(c.parent, data_font, theme::INK);
     ui::set_text(route_icon_, arrow);
     lv_obj_set_size(route_icon_, icon_width, route_h);
     lv_obj_set_pos(route_icon_, start_width + route_gap, 0);
