@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+- Uses the same readable, tile-scaled font for every departure data field: train number, platform, direction and time.
+- Replaces the unsupported route-title arrow character with Tessera's supported `arrow right bold outline` display icon.
+- Uses the Tessera plugin API `tessera::ui::icon(uint32_t)` to render icon codepoint `0xF09C2`.
+
 ## 0.4.1
 - Moved the selected route title to the top of the tile.
 - Added spacing between the train badge and platform column.

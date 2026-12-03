@@ -48,9 +48,6 @@ class ConnectionsTile : public tessera::Tile {
     const Font data_font = large_tile ? Font::VALUE
                            : medium_tile ? Font::HEADLINE
                                          : Font::TITLE;
-    const Font secondary_font = large_tile ? Font::HEADLINE
-                                : medium_tile ? Font::TITLE
-                                              : Font::BODY_LARGE;
     const Font header_font = large_tile ? Font::TITLE
                              : medium_tile ? Font::BODY_LARGE
                                            : Font::BODY;
@@ -77,11 +74,18 @@ class ConnectionsTile : public tessera::Tile {
     col_w_[2] = col_x_[3] - col_x_[2] - ui::px(3);
     col_w_[3] = time_w;
 
+    // Tessera's supported MDI glyph for "arrow right bold outline" (U+F09C2).
+    route_icon_ = ui::label(c.parent, Font::ICON, theme::INK);
+    ui::set_text(route_icon_, ui::icon(0xF09C2));
+    lv_obj_set_size(route_icon_, ui::px(24), route_h);
+    lv_obj_set_pos(route_icon_, 0, 0);
+
     route_title_ = ui::label(c.parent, data_font, theme::INK);
-    const std::string selected_route = origin_label_ + " → " + destination_label_;
+    const std::string selected_route = origin_label_ + "  " + destination_label_;
     ui::set_text(route_title_, selected_route);
-    lv_obj_set_size(route_title_, width_, route_h);
-    lv_obj_set_pos(route_title_, 0, 0);
+    const int route_icon_w = ui::px(24);
+    lv_obj_set_size(route_title_, std::max(1, width_ - route_icon_w - ui::px(6)), route_h);
+    lv_obj_set_pos(route_title_, route_icon_w + ui::px(6), 0);
 
     const char *headers[4] = {
       plugin_->text("column_line"), plugin_->text("column_platform"),
@@ -105,7 +109,7 @@ class ConnectionsTile : public tessera::Tile {
       lv_obj_center(r.cells[0]);
 
       for (int col = 1; col < 4; ++col) {
-        r.cells[col] = ui::label(c.parent, col == 3 || col == 0 ? data_font : secondary_font, theme::INK);
+        r.cells[col] = ui::label(c.parent, data_font, theme::INK);
         lv_obj_set_size(r.cells[col], std::max(1, col_w_[col]), row_h_);
         lv_obj_set_pos(r.cells[col], col_x_[col], table_y + static_cast<int>(i) * row_h_);
         if (col == 3) lv_obj_set_style_text_align(r.cells[col], LV_TEXT_ALIGN_RIGHT, 0);
@@ -186,6 +190,7 @@ class ConnectionsTile : public tessera::Tile {
       for (int i = 1; i < 4; ++i) if (r.cells[i]) ui::set_color(r.cells[i], theme::INK);
     }
     if (note_) ui::set_color(note_, theme::MUTED);
+    if (route_icon_) ui::set_color(route_icon_, theme::INK);
     if (route_title_) ui::set_color(route_title_, theme::INK);
     for (auto &r : rows_) {
       if (r.separator) lv_obj_set_style_bg_color(r.separator, ui::color(theme::MUTED), 0);
@@ -205,6 +210,7 @@ class ConnectionsTile : public tessera::Tile {
   std::string origin_, destination_, origin_label_, destination_label_, wait_;
   bool stale_ = false;
   lv_obj_t *header_[4]{};
+  lv_obj_t *route_icon_{};
   lv_obj_t *route_title_{};
   std::vector<Row> rows_;
   std::vector<Connection> connections_;
