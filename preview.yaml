@@ -1,9 +1,6 @@
 connections:
   - origin: Essen Hbf
     destination: Düsseldorf Hbf
-    count: 4
     data:
       items:
-        - { line0: "S3", line1: "RE 1", departure: 1796238000, real: 1796238120, platform: "1" }
-        - { line0: "RB33", departure: 1796238600, real: 1796238600, platform: "4" }
-        - { line0: "S1", line1: "RE42", line2: "RB33", departure: 1796239200, real: 1796239200, platform: "2" }
+        - { departure: 1796238000, real: 1796238120 }

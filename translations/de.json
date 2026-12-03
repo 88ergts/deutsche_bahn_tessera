@@ -7,22 +7,18 @@
     "waiting": "Verbindungen werden geladen…",
     "failed": "Fahrplandienst nicht erreichbar",
     "none": "Keine Verbindungen gefunden",
-    "stale": "Zeige zuletzt verfügbare Daten",
-    "column_line": "Zug-Nr.",
-    "column_platform": "Gleis",
-    "column_direction": "Richtung",
-    "column_time": "Uhrzeit"
+    "stale": "Zeige zuletzt verfügbare Daten"
   },
   "app": {
     "name": "Deutsche Bahn Abfahrten",
-    "summary": "Echtzeit-Verbindungen des deutschen Nah- und Fernverkehrs zwischen zwei Haltestellen.",
+    "summary": "Zeigt die nächste Abfahrtszeit am Startbahnhof für ein gewähltes Ziel.",
     "tile_name": "Verbindungen",
     "origin": "Abfahrtsort",
     "origin_hint": "Bahnhof oder Haltestelle suchen, z. B. Essen Hbf",
     "destination": "Zielort",
     "destination_hint": "Zielbahnhof oder Haltestelle suchen",
     "future_hours": "Zeitraum in die Zukunft (Stunden)",
-    "future_hours_hint": "Verbindungen bis zu dieser Stundenzahl ab jetzt anzeigen",
+    "future_hours_hint": "Abfahrten bis zu dieser Stundenzahl ab jetzt berücksichtigen",
     "tile_example": "Essen Hbf nach Düsseldorf Hbf"
   }
 }
