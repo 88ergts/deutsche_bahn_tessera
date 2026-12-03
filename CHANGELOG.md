@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.9
+- Fixes Tessera's 64 KB fetch-response rejection for broad station searches by capping EFA StopFinder results at 20.
+- Reduces the EFA trip request to four journeys and at most two changes, and removes the unrelated individual-transport option to keep responses within Tessera's fetch limit.
+- Keeps the future-hours setting and all existing tile rendering and stale-data behavior.
+
 ## 0.4.8
 - Keeps the last successful departures visible when a later EFA refresh fails, and marks them as stale.
 - Shows the service error only when there are no usable departures left on the tile.

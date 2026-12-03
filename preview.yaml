@@ -1,8 +1,7 @@
 connections:
   - origin: Essen Hbf
     destination: Düsseldorf Hbf
-    count: 5
-    max_changes: 4
+    count: 4
     data:
       items:
         - { line0: "S3", line1: "RE 1", departure: 1796238000, real: 1796238120, platform: "1" }

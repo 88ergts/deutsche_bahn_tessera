@@ -11,12 +11,12 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 - Tile can grow up to 8x8 cells, including a full 8x8 display.
 - Typography and row spacing adapt to the selected tile size.
 - Look-ahead window is configurable from 1 to 24 hours (default: 6).
-- Up to 12 upcoming connections can be fetched; the tile displays as many as fit its available height.
+- Up to four upcoming connections are requested to stay below Tessera's 64 KB per-fetch response limit; the tile displays as many as fit its available height.
 
 - Searchable origin and destination station selection in the Tessera app.
 - Four-column departure table: colored **Zug-Nr.** badge, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**. All four values use the same tile-scaled font size.
 - Refreshes timetable data every 60 seconds.
-- Supports direct connections (`Maximum changes = 0`) or connections with up to four changes. Transfer journeys show the sequence of train numbers (for example `S1+RE42+RB33`) and the selected destination.
+- Supports direct connections and journeys with up to two changes. Transfer journeys show the sequence of train numbers (for example `S1+RE42+RB33`) and the selected destination.
 
 ## Installation
 
@@ -37,7 +37,7 @@ The selected origin and destination stop IDs are sent to `www.efa.de`. No creden
 
 The route title uses the ASCII text `->` between separate origin and destination labels, so it does not depend on an icon font.
 
-The look-ahead option filters the returned, time-sorted EFA departures against the screen clock. The service request is capped at the configured maximum connection count (up to 12); the number visible at once also depends on the tile's height.
+The look-ahead option filters the returned, time-sorted EFA departures against the screen clock. Station searches cap EFA results at 20, and connection requests ask for at most four journeys with up to two changes. These limits prevent Tessera's 64 KB fetch-response cap from rejecting broad replies. The number visible at once also depends on the tile's height.
 
 ## Limitations
 

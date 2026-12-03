@@ -21,12 +21,8 @@
     "origin_hint": "Search for a station or stop",
     "destination": "To",
     "destination_hint": "Search for a destination station or stop",
-    "count": "Maximum connections",
-    "count_hint": "Fetch up to 12 upcoming connections from the timetable service",
     "future_hours": "Look-ahead window (hours)",
     "future_hours_hint": "Show connections up to this many hours from now",
-    "max_changes": "Maximum changes",
-    "max_changes_hint": "0 means direct connections only",
     "tile_example": "Essen Hbf to Düsseldorf Hbf"
   }
 }
