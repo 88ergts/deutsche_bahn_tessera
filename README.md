@@ -4,36 +4,28 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 
 ## Features
 
-- Configurable departure and destination stops.
+- Station search/autocomplete in the Tessera tile editor in Home Assistant (not on the ESP display).
+- The editor stores the selected EFA stop ID and display label; the trip planner receives the stable stop ID.
 - Upcoming connections with line, first-leg destination, departure time, estimated real-time departure (when EFA supplies it), delay and platform.
 - Refreshes the timetable every 60 seconds.
 - Supports direct connections (`Maximum changes = 0`) or connections with transfers.
 
-## Important implementation note
+## Data source and limitations
 
-Tessera's manifest fetch currently performs HTTPS **GET** requests and maps JSON responses. The DB Navigator mobile endpoint used as the primary source by the `EiS94/db_info` Home Assistant integration is a **POST** endpoint (`app.services-bahn.de/mob/angebote/fahrplan`) and therefore cannot be called directly by a normal Tessera manifest fetch.
+The plugin uses the EFA rapidJSON StopFinder (`XML_STOPFINDER_REQUEST`) to search for stations and the EFA rapidJSON journey-planner endpoint (`XML_TRIP_REQUEST2`) for connections. Search requests are initiated by the Tessera editor as the user types. The ESP display does not perform station autocomplete. The plugin displays the first public-transport leg of each journey; full leg-by-leg details are not included.
 
-This plugin consequently queries the EFA rapidJSON journey-planner endpoint (`www.efa.de`), which is also used as a fallback source by `db_info`. It provides German-wide public-transport journey data and real-time fields where available, but it is **not guaranteed to return exactly the same results as the DB Navigator app**. The first public-transport leg of each journey is shown in this initial version; full leg-by-leg connection details and DB Navigator parity require a small proxy/backend that can issue the DB API POST request.
+EFA is an external service. Its endpoint and response schema may change, and real-time fields depend on the data supplied for a journey. This package has not been built against your particular Tessera/Home Assistant installation; verify the plugin build and test a station search after installing it.
 
 ## Installation
 
-1. Copy this folder to `/config/tessera-plugins/deutsche_bahn/` in Home Assistant, next to the `esphome` folder.
-2. In Tessera, open the screen's **Plugins** tab and add/build the local plugin.
-3. Add the **Connections** tile in Layout.
-4. Set **Abfahrtsort** and **Zielort** to station names such as `Essen Hbf` and `Düsseldorf Hbf`.
-
-You can also put this repository in a Git repository and add its URL through Tessera's Plugins → Add with a link.
+1. Extract this folder into `/config/tessera-plugins/deutsche_bahn/` in Home Assistant, replacing the existing plugin files.
+2. In Tessera, refresh/reload the local plugins and rebuild the plugin if requested.
+3. Edit the Connections tile. In **Abfahrtsort** and **Zielort**, type at least two letters and select the correct station from the suggestions.
+4. Save the tile and verify that connections load.
 
 ## Privacy
 
-The configured origin and destination stop names are sent to `www.efa.de` to retrieve timetable data. No credentials or API key are used. The plugin does not communicate with Home Assistant entities or any other host.
-
-## Limitations of version 0.1.0
-
-- Stop names are free text; there is no station autocomplete in this first version.
-- Only the first leg of each journey is represented in the compact tile.
-- Delay and platform information depend on what the EFA endpoint returns for the selected trip.
-- The API endpoint and its response schema are external dependencies and can change.
+The station search terms are sent to `www.efa.de` while typing. The selected EFA stop IDs are sent to the same host to retrieve timetable data. No credentials or API key are used. The plugin does not communicate with Home Assistant entities or any other host.
 
 ## License
 

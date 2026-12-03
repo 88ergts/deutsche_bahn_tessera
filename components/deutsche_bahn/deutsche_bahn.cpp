@@ -20,8 +20,28 @@ class ConnectionsTile : public tessera::Tile {
   void create(const tessera::TileContext &c) override {
     width_ = c.width;
     height_ = c.height;
-    origin_ = c.options["origin"] | "";
-    destination_ = c.options["destination"] | "";
+
+    // A searchable Tessera choice is stored as {value, label}. Keep the
+    // label for the screen and pass the stable EFA stop ID to the journey API.
+    // The string fallback keeps tiles saved with the old free-text options usable.
+    auto origin = c.options["origin"];
+    if (origin.is<JsonObjectConst>()) {
+      origin_ = origin["value"] | "";
+      origin_label_ = origin["label"] | "";
+    } else {
+      origin_ = origin | "";
+      origin_label_ = origin_;
+    }
+
+    auto destination = c.options["destination"];
+    if (destination.is<JsonObjectConst>()) {
+      destination_ = destination["value"] | "";
+      destination_label_ = destination["label"] | "";
+    } else {
+      destination_ = destination | "";
+      destination_label_ = destination_;
+    }
+
     count_ = c.options["count"] | 5;
     row_h_ = std::max(ui::line_height(Font::TITLE), ui::line_height(Font::BODY)) + ui::px(5);
     int available = std::max(1, (height_ - ui::line_height(Font::BODY)) / row_h_);
@@ -85,8 +105,9 @@ class ConnectionsTile : public tessera::Tile {
       if (!c.platform.empty()) route += " · Gl. " + c.platform;
       place(r, c.line, route, time);
     }
+    const std::string selected_route = origin_label_ + " → " + destination_label_;
     ui::set_text(note_, why ? plugin_->text(why)
-                            : (stale_ ? plugin_->text("stale") : origin_ + " → " + destination_));
+                            : (stale_ ? plugin_->text("stale") : selected_route));
   }
 
   void on_theme() override {
@@ -123,7 +144,7 @@ class ConnectionsTile : public tessera::Tile {
 
   const tessera::Plugin *plugin_;
   int width_ = 0, height_ = 0, row_h_ = 0, count_ = 5;
-  std::string origin_, destination_, wait_;
+  std::string origin_, destination_, origin_label_, destination_label_, wait_;
   bool stale_ = false;
   std::vector<Row> rows_;
   std::vector<Connection> connections_;

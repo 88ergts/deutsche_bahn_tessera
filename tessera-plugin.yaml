@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.1.0
+version: 0.2.0
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -24,12 +24,20 @@ tiles:
     example: tile_example
     preview: { badge: "{line}", title: "{to}", countdown: departure }
     options:
-      - { id: origin, kind: text, label: origin, hint: origin_hint }
-      - { id: destination, kind: text, label: destination, hint: destination_hint }
+      - { id: origin, kind: choice, options_from: stations, search: true, label: origin, hint: origin_hint }
+      - { id: destination, kind: choice, options_from: stations, search: true, label: destination, hint: destination_hint }
       - { id: count, kind: number, min: 1, max: 8, step: 1, default: 5, label: count, hint: count_hint }
       - { id: max_changes, kind: number, min: 0, max: 8, step: 1, default: 5, label: max_changes, hint: max_changes_hint }
 
 fetch:
+  - id: stations
+    url: "https://www.efa.de/hit-efa/XML_STOPFINDER_REQUEST?outputFormat=rapidJSON&language=de&type_sf=any&name_sf={search}&anyObjFilter_sf=2&locationServerActive=1"
+    every: 1h
+    map:
+      items: "$.locations[*]"
+      value: id
+      label: name
+
   - id: connections
     url: "https://www.efa.de/hit-efa/XML_TRIP_REQUEST2?outputFormat=rapidJSON&language=de&type_origin=stop&name_origin={origin}&type_destination=stop&name_destination={destination}&itdTripDateTimeDepArr=dep&coordOutputFormat=WGS84%5Bdd.ddddd%5D&useRealtime=1&calcOneDirection=1&calcNumberOfTrips={count}&allInterchangesAsLegs=1&ptOptionsActive=1&itOptionsActive=1&maxChanges={max_changes}"
     every: 60s

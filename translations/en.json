@@ -1,7 +1,5 @@
 {
-  "_meta": {
-    "name": "English"
-  },
+  "_meta": { "name": "English" },
   "screen": {
     "configure": "Set origin and destination",
     "waiting": "Loading connections…",
@@ -14,9 +12,9 @@
     "summary": "Live German public transport connections between two chosen stops.",
     "tile_name": "Connections",
     "origin": "From",
-    "origin_hint": "Station or stop, e.g. Essen Hbf",
+    "origin_hint": "Type at least two characters and select a station from the list",
     "destination": "To",
-    "destination_hint": "Station or stop, e.g. Düsseldorf Hbf",
+    "destination_hint": "Type at least two characters and select a station from the list",
     "count": "Connections",
     "count_hint": "How many upcoming connections to show",
     "max_changes": "Maximum changes",
