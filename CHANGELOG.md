@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.15
+- Fixes ESPHome compilation by declaring the tile's font members and using supported Tessera theme colors.
+- Gives transit badges explicit LVGL colors and removes an undeducible `auto` return type.
+
 ## 0.4.14
 - Replaces direct EFA fetching with per-tile Home Assistant sensor input from DB Info.
 - Adds a bundled template-sensor example to normalize DB Info's five departure sensors for Tessera.

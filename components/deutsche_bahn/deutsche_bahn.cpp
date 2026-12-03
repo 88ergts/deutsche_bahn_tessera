@@ -197,9 +197,10 @@ class ConnectionsTile : public tessera::Tile {
         ui::set_text(r.cells[3], time);
       }
       lv_obj_set_style_opa(r.badge, LV_OPA_COVER, 0);
-      lv_obj_set_style_bg_color(r.badge, ui::color(product_color(product)), 0);
-      if (!compact_) ui::set_color(r.cells[3], cancelled ? theme::ALERT : (c.real > c.departure + 60 ? theme::BUSY : theme::INK));
-      else ui::set_color(r.cells[2], cancelled ? theme::ALERT : (c.real > c.departure + 60 ? theme::BUSY : theme::INK));
+      lv_obj_set_style_bg_color(r.badge, product_color(product), 0);
+      const auto time_color = cancelled ? theme::MUTED : (c.real > c.departure + 60 ? theme::ACCENT : theme::INK);
+      if (!compact_) ui::set_color(r.cells[3], time_color);
+      else ui::set_color(r.cells[2], time_color);
     }
     ui::set_text(note_, why ? plugin_->text(why) : (visible.front()->source.empty() ? "" : visible.front()->source.c_str()));
   }
@@ -218,12 +219,12 @@ class ConnectionsTile : public tessera::Tile {
  private:
   struct Row { lv_obj_t *badge{}; lv_obj_t *cells[4]{}; lv_obj_t *separator{}; };
 
-  static auto product_color(const std::string &line) {
-    if (line.rfind("S", 0) == 0) return theme::GOOD;
-    if (line.rfind("U", 0) == 0) return theme::ACCENT;
-    if (line.rfind("Tram", 0) == 0 || line.rfind("STR", 0) == 0) return theme::ALERT;
-    if (line.rfind("Bus", 0) == 0 || line.rfind("BUS", 0) == 0) return theme::BUSY;
-    return theme::MUTED;
+  static lv_color_t product_color(const std::string &line) {
+    if (line.rfind("S", 0) == 0) return lv_color_hex(0x16864A);
+    if (line.rfind("U", 0) == 0) return lv_color_hex(0x0878B9);
+    if (line.rfind("Tram", 0) == 0 || line.rfind("STR", 0) == 0) return lv_color_hex(0xC65336);
+    if (line.rfind("Bus", 0) == 0 || line.rfind("BUS", 0) == 0) return lv_color_hex(0x7652A5);
+    return lv_color_hex(0x596675);
   }
 
   std::string detail_text(const Connection &c, bool include_platform) const {
@@ -246,6 +247,7 @@ class ConnectionsTile : public tessera::Tile {
   }
 
   const tessera::Plugin *plugin_;
+  Font title_font_ = Font::TITLE, data_font_ = Font::BODY_LARGE, header_font_ = Font::BODY;
   int width_ = 0, height_ = 0, count_ = 5, future_hours_ = 6;
   int title_h_ = 0, header_h_ = 0, row_h_ = 0, note_h_ = 0;
   int col_x_[4]{}, col_w_[4]{};
