@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.7
+- Updates the plugin preview references to the new journey fields so the manifest validator accepts them.
+
 ## 0.4.6
 - Fixes the manifest syntax so Tessera can load the plugin.
 - Updates the preview examples to use the complete-journey data format.

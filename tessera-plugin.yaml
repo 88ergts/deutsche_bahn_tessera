@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.6
+version: 0.4.7
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -22,7 +22,7 @@ tiles:
     memory: 1800
     data: connections
     example: tile_example
-    preview: { badge: "{line}", title: "{to}", countdown: departure }
+    preview: { badge: "{line0}", title: "Verbindung", countdown: departure }
     options:
       - { id: origin, kind: choice, options_from: stations, search: true, label: origin, hint: origin_hint }
       - { id: destination, kind: choice, options_from: stations, search: true, label: destination, hint: destination_hint }
