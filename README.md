@@ -4,6 +4,9 @@ A Tessera plugin that displays upcoming German public-transport connections betw
 
 ## Features
 
+- Selected route title at the top of the tile.
+- Visual gap after the train badge and subtle separators between departures.
+
 - Tile can grow up to 8x8 cells, including a full 8x8 display.
 - Typography and row spacing adapt to the selected tile size.
 

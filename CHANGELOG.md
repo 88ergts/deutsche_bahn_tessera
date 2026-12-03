@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+- Moved the selected route title to the top of the tile.
+- Added spacing between the train badge and platform column.
+- Added subtle separators between departure rows.
+
 ## 0.4.0
 - Allows tile sizes up to 8x8 cells (full 8x8 display grid).
 - Scales table typography and row height with the tile's grid footprint.
