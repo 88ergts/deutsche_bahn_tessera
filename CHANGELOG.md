@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+- Keeps the last successful departures visible when a later EFA refresh fails, and marks them as stale.
+- Shows the service error only when there are no usable departures left on the tile.
+
 ## 0.4.7
 - Updates the plugin preview references to the new journey fields so the manifest validator accepts them.
 

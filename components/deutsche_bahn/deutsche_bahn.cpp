@@ -146,6 +146,16 @@ class ConnectionsTile : public tessera::Tile {
   }
 
   void on_state(JsonObjectConst data) override {
+    const char *incoming_wait = data["wait"] | "";
+    // Keep the last good answer if this refresh failed. Tessera reports
+    // transient fetch failures per origin/destination URL; don't blank a
+    // working timetable that is already on this tile.
+    if (incoming_wait[0] && std::string(incoming_wait) == "failed" && !connections_.empty()) {
+      stale_ = true;
+      wait_ = incoming_wait;
+      return;
+    }
+
     connections_.clear();
     for (JsonObjectConst item : data["items"].as<JsonArrayConst>()) {
       Connection c;
@@ -167,7 +177,7 @@ class ConnectionsTile : public tessera::Tile {
                 return a.departure < b.departure;
               });
     stale_ = data["stale"] | false;
-    wait_ = data["wait"] | "";
+    wait_ = incoming_wait;
   }
 
   void on_tick(uint32_t now) override {
@@ -181,7 +191,7 @@ class ConnectionsTile : public tessera::Tile {
       ++visible_count;
 
     const char *why = origin_.empty() || destination_.empty() ? "configure"
-                    : !wait_.empty() ? (wait_ == "failed" ? "failed" : "waiting")
+                    : visible_count == 0 && !wait_.empty() ? (wait_ == "failed" ? "failed" : "waiting")
                     : visible_count == 0 ? "none" : nullptr;
 
     for (size_t i = 0; i < rows_.size(); ++i) {
