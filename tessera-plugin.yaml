@@ -13,6 +13,7 @@ flash_kb: 10
 permissions:
   network: [www.efa.de]
 attributes: [cloud]
+privacy: "https://github.com/88ergts/deutsche_bahn_tessera#privacy"
 tiles:
   - id: connections
     name: tile_name
