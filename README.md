@@ -1,48 +1,32 @@
-# Deutsche Bahn Departures for Tessera
+# Deutsche Bahn Abfahrten für Tessera
 
-A Tessera plugin that displays upcoming German public-transport connections between a configurable origin and destination.
+Das Plugin zeigt bis zu fünf Verbindungen aus der Home-Assistant-Integration [DB Info](https://github.com/EiS94/db_info) an. Jede Tessera-Kachel wählt ihren eigenen Routen-Sensor. Du kannst daher mehrere verschiedene DB-Info-Routen in getrennten Kacheln anzeigen.
 
-## Features
+Die Darstellung orientiert sich an der DB Info Card: kompakte Zeilen, farbige Zug-Kennzeichnungen, Gleis, Dauer, Umstiege und die aktuelle Abfahrtszeit. Bei Verspätung zeigt die Kachel die prognostizierte Zeit und die Abweichung. Das Layout skaliert bis 8×8 und zeigt abhängig von der Kachelgröße mehrere Abfahrten derselben Route. Jede Kachel kann zugleich eine andere Route verwenden.
 
-- Selected route title at the top of the tile.
-- Plain-text **`->`** separator between the selected origin and destination.
-- Visual gap after the train badge and subtle separators between departures.
+## Datenquelle vorbereiten
 
-- Tile can grow up to 8x8 cells, including a full 8x8 display.
-- Typography and row spacing adapt to the selected tile size.
-- Look-ahead window is configurable from 1 to 24 hours (default: 6).
-- Up to four upcoming connections are requested to stay below Tessera's 64 KB per-fetch response limit; the tile displays as many as fit its available height.
+DB Info stellt je Route fünf Sensoren bereit, deren Attribute Namen mit Leerzeichen enthalten. Tessera kann aus Sicherheits- und Größenlimits nur ausdrücklich benannte, normalisierte Entitätsattribute lesen. Deshalb erzeugt diese Vorlage je DB-Info-Route einen kleinen Template-Sensor mit gleichnamigen Listen für die fünf Verbindungen.
 
-- Searchable origin and destination station selection in the Tessera app.
-- Four-column departure table: colored **Zug-Nr.** badge, **Gleis**, **Richtung** (actual destination of the vehicle), **Uhrzeit**. All four values use the same tile-scaled font size.
-- Refreshes timetable data every 60 seconds.
-- Supports direct connections and journeys with up to two changes. Transfer journeys show the sequence of train numbers (for example `S1+RE42+RB33`) and the selected destination.
+1. Installiere und richte die DB Info-Integration ein. Sie erzeugt fünf Sensoren je Route, normalerweise mit Endungen `_verbindung_1` bis `_verbindung_5`.
+2. Kopiere [`home_assistant/db_info_route_template.yaml`](home_assistant/db_info_route_template.yaml) in deine Home-Assistant-Konfiguration.
+3. Ersetze die fünf Beispiel-Entity-IDs durch die IDs der Sensoren einer Route. Benenne den Template-Sensor passend zur Route. Erstelle einen solchen Template-Sensor pro Route, die du auf Tessera anzeigen möchtest.
+4. Lade die Template-Entitäten in Home Assistant neu.
 
-## Installation
+## Tessera
 
-1. Copy this folder to `/config/tessera-plugins/deutsche_bahn/` in Home Assistant.
-2. Reload local plugins in Tessera and build the plugin.
-3. Add the **Connections** tile in Layout.
-4. Select origin and destination stations using the search fields.
+1. Kopiere diesen Ordner nach `/config/tessera-plugins/deutsche_bahn/`.
+2. Installiere bzw. baue das Plugin in Tessera neu.
+3. Füge pro Route eine **Verbindungen**-Kachel hinzu.
+4. Wähle im Kachel-Inspektor den passenden Template-Sensor **DB Info Tessera – …** aus. Jede Kachel kann einen anderen Route-Sensor verwenden.
+5. Stelle Zahl der Abfahrten und den Zeitraum in die Zukunft für jede Kachel separat ein.
 
-## Data note
+Tessera liest nur die normalisierten Attribute des ausgewählten Template-Sensors. Es fragt selbst keine externe Fahrplan-API ab und benötigt keinen DB-API-Schlüssel.
 
-EFA returns a journey as an ordered list of legs. The plugin keeps each journey together, reads the departure and platform from its first leg, and displays the vehicle numbers of its successive legs. The direction column shows the selected destination, including for journeys with transfers.
+## Template-Sensor
 
-## Privacy
+Die mitgelieferte YAML-Datei enthält ein vollständiges Beispiel. Sie baut `lines`, `departure_times`, `real_times`, `platforms`, `durations`, `transfers`, `problems` und `sources` aus den fünf DB-Info-Sensoren. Details der Route werden nicht als große JSON-Blöcke an Tessera gesendet.
 
-The selected origin and destination stop IDs are sent to `www.efa.de` using EFA's global-ID input format. No credentials or API key are used.
-
-## Icon implementation
-
-The route title uses the ASCII text `->` between separate origin and destination labels, so it does not depend on an icon font.
-
-The look-ahead option filters the returned, time-sorted EFA departures against the screen clock. Station searches cap EFA results at 20. Connection requests ask for at most four journeys with up to two changes, exclude nearby assigned stops, and disable coordinate sequences, path descriptions and maps that the tile does not use. These limits keep EFA replies smaller than Tessera's 64 KB fetch-response cap. The number visible at once also depends on the tile's height.
-
-## Limitations
-
-EFA may omit platform or realtime data for individual departures. The table's readability depends on the available tile size. The external API may change.
-
-## License
+## Lizenz
 
 MIT

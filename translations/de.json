@@ -1,28 +1,24 @@
 {
-  "_meta": {
-    "name": "Deutsch"
-  },
+  "_meta": {"name": "Deutsch"},
   "screen": {
-    "configure": "Start und Ziel einstellen",
-    "waiting": "Verbindungen werden geladen…",
-    "failed": "Fahrplandienst nicht erreichbar",
-    "none": "Keine Verbindungen gefunden",
-    "stale": "Zeige zuletzt verfügbare Daten",
-    "column_line": "Zug-Nr.",
+    "select_route": "DB-Info-Routen-Sensor auswählen",
+    "waiting": "Fahrten werden geladen…",
+    "failed": "DB-Info-Daten nicht verfügbar",
+    "none": "Keine passenden Fahrten gefunden",
+    "cancelled": "Fällt aus",
+    "column_line": "Zug",
     "column_platform": "Gleis",
-    "column_direction": "Richtung",
-    "column_time": "Uhrzeit"
+    "column_details": "Dauer · Umstiege",
+    "column_time": "Abfahrt"
   },
   "app": {
     "name": "Deutsche Bahn Abfahrten",
-    "summary": "Echtzeit-Verbindungen des deutschen Nah- und Fernverkehrs zwischen zwei Haltestellen.",
+    "summary": "Zeigt Fahrten aus der DB-Info-Integration von Home Assistant an.",
     "tile_name": "Verbindungen",
-    "origin": "Abfahrtsort",
-    "origin_hint": "Bahnhof oder Haltestelle suchen, z. B. Essen Hbf",
-    "destination": "Zielort",
-    "destination_hint": "Zielbahnhof oder Haltestelle suchen",
+    "count": "Abfahrten anzeigen",
+    "count_hint": "Bis zu fünf Fahrten dieser Route darstellen",
     "future_hours": "Zeitraum in die Zukunft (Stunden)",
-    "future_hours_hint": "Verbindungen bis zu dieser Stundenzahl ab jetzt anzeigen",
-    "tile_example": "Essen Hbf nach Düsseldorf Hbf"
+    "future_hours_hint": "Nur Abfahrten innerhalb dieses Zeitraums anzeigen",
+    "tile_example": "DB-Info-Route auswählen"
   }
 }

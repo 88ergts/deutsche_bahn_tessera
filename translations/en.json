@@ -1,28 +1,24 @@
 {
-  "_meta": {
-    "name": "English"
-  },
+  "_meta": {"name": "English"},
   "screen": {
-    "configure": "Set origin and destination",
-    "waiting": "Loading connections…",
-    "failed": "Timetable service unavailable",
-    "none": "No connections found",
-    "stale": "Showing last available data",
+    "select_route": "Choose a DB Info route sensor",
+    "waiting": "Loading journeys…",
+    "failed": "DB Info data unavailable",
+    "none": "No matching journeys found",
+    "cancelled": "Cancelled",
     "column_line": "Train",
     "column_platform": "Track",
-    "column_direction": "Towards",
-    "column_time": "Time"
+    "column_details": "Duration · changes",
+    "column_time": "Departure"
   },
   "app": {
     "name": "Deutsche Bahn Departures",
-    "summary": "Live German public transport connections between two chosen stops.",
+    "summary": "Shows journeys from the DB Info Home Assistant integration.",
     "tile_name": "Connections",
-    "origin": "From",
-    "origin_hint": "Search for a station or stop",
-    "destination": "To",
-    "destination_hint": "Search for a destination station or stop",
+    "count": "Departures to show",
+    "count_hint": "Show up to five journeys for this route",
     "future_hours": "Look-ahead window (hours)",
-    "future_hours_hint": "Show connections up to this many hours from now",
-    "tile_example": "Essen Hbf to Düsseldorf Hbf"
+    "future_hours_hint": "Show departures within this time window",
+    "tile_example": "Choose a DB Info route"
   }
 }

@@ -1,0 +1,79 @@
+# Add this under the top-level `template:` key in Home Assistant.
+# Replace the five example entity IDs with the five DB Info sensors for ONE route.
+# Duplicate this sensor block once for every route you want to use on Tessera.
+template:
+  - sensor:
+      - name: "DB Info Tessera – Essen West → Düsseldorf Rath Mitte S"
+        unique_id: db_info_tessera_essen_west_duesseldorf_rath_mitte
+        state: >-
+          {{ states('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1') }}
+        attributes:
+          lines: >-
+            {{ [
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Name') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Name') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Name') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Name') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Name') | default('', true)
+            ] }}
+          departure_times: >-
+            {{ [
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Departure Time'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Departure Time'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Departure Time'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Departure Time'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Departure Time'), 0) | int(0)
+            ] }}
+          real_times: >-
+            {{ [
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Departure Time Real'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Departure Time Real'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Departure Time Real'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Departure Time Real'), 0) | int(0),
+              as_timestamp(state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Departure Time Real'), 0) | int(0)
+            ] }}
+          platforms: >-
+            {% macro value(entity_id, key) %}
+              {% set raw = state_attr(entity_id, 'Details') %}
+              {% set details = (raw | from_json) if raw is string else raw %}
+              {{ details[0].get(key, '') if details and details | length > 0 else '' }}
+            {% endmacro %}
+            {{ [
+              value('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Departure Platform'),
+              value('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Departure Platform'),
+              value('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Departure Platform'),
+              value('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Departure Platform'),
+              value('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Departure Platform')
+            ] }}
+          durations: >-
+            {{ [
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Duration') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Duration') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Duration') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Duration') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Duration') | default('', true)
+            ] }}
+          transfers: >-
+            {{ [
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Transfers') | int(0),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Transfers') | int(0),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Transfers') | int(0),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Transfers') | int(0),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Transfers') | int(0)
+            ] }}
+          problems: >-
+            {{ [
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Problems') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Problems') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Problems') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Problems') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Problems') | default('', true)
+            ] }}
+          sources: >-
+            {{ [
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_1', 'Source') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_2', 'Source') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_3', 'Source') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_4', 'Source') | default('', true),
+              state_attr('sensor.essen_west_duesseldorf_rath_mitte_verbindung_5', 'Source') | default('', true)
+            ] }}

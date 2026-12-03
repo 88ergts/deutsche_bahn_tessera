@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.14
+- Replaces direct EFA fetching with per-tile Home Assistant sensor input from DB Info.
+- Adds a bundled template-sensor example to normalize DB Info's five departure sensors for Tessera.
+- Keeps up to five departures per route and the 1–24 hour look-ahead setting.
+- Restyles the departure rows with compact, colored train chips and timetable details inspired by DB Info Card.
+- Allows each Tessera tile to select a different DB Info route sensor.
+
 ## 0.4.11
 - Sends selected EFA global stop IDs with `type_origin=any` and `type_destination=any`, as required by the EFA point-ID format.
 
