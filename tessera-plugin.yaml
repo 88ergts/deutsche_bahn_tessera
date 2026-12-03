@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.2
+version: 0.4.3
 api: "0.24"
 icon: train
 maintainer: local-user
@@ -26,7 +26,8 @@ tiles:
     options:
       - { id: origin, kind: choice, options_from: stations, search: true, label: origin, hint: origin_hint }
       - { id: destination, kind: choice, options_from: stations, search: true, label: destination, hint: destination_hint }
-      - { id: count, kind: number, min: 1, max: 8, step: 1, default: 5, label: count, hint: count_hint }
+      - { id: count, kind: number, min: 1, max: 12, step: 1, default: 8, label: count, hint: count_hint }
+      - { id: future_hours, kind: number, min: 1, max: 24, step: 1, default: 6, label: future_hours, hint: future_hours_hint }
       - { id: max_changes, kind: number, min: 0, max: 8, step: 1, default: 5, label: max_changes, hint: max_changes_hint }
 
 fetch:
@@ -51,4 +52,4 @@ fetch:
         platform: origin.properties.platformName
         status: transportation.product.name
       sort: departure
-      limit: 8
+      limit: 12

@@ -38,7 +38,8 @@ class ConnectionsTile : public tessera::Tile {
       destination_label_ = destination_;
     }
 
-    count_ = c.options["count"] | 5;
+    count_ = c.options["count"] | 8;
+    future_hours_ = c.options["future_hours"] | 6;
 
     // Scale typography with the tile's negotiated grid footprint.
     // Font sizes are fixed by the screen; choose the largest sensible
@@ -75,17 +76,31 @@ class ConnectionsTile : public tessera::Tile {
     col_w_[3] = time_w;
 
     // Tessera's supported MDI glyph for "arrow right bold outline" (U+F09C2).
-    route_icon_ = ui::label(c.parent, Font::ICON, theme::INK);
-    ui::set_text(route_icon_, ui::icon(0xF09C2));
-    lv_obj_set_size(route_icon_, ui::px(24), route_h);
-    lv_obj_set_pos(route_icon_, 0, 0);
+    // Keep it between separately measured start and destination labels.
+    const std::string arrow = ui::icon(0xF09C2);
+    const int icon_width = std::max(ui::px(18), ui::text_width(arrow, Font::ICON));
+    const int route_gap = ui::px(5);
+    const int route_text_space = std::max(2, width_ - icon_width - 2 * route_gap);
+    const int start_text_width = std::max(1, ui::text_width(origin_label_, data_font));
+    const int destination_text_width = std::max(1, ui::text_width(destination_label_, data_font));
+    const int requested_text_width = start_text_width + destination_text_width;
+    const int start_width = std::max(1, route_text_space * start_text_width / requested_text_width);
+    const int destination_width = std::max(1, route_text_space - start_width);
 
-    route_title_ = ui::label(c.parent, data_font, theme::INK);
-    const std::string selected_route = origin_label_ + "  " + destination_label_;
-    ui::set_text(route_title_, selected_route);
-    const int route_icon_w = ui::px(24);
-    lv_obj_set_size(route_title_, std::max(1, width_ - route_icon_w - ui::px(6)), route_h);
-    lv_obj_set_pos(route_title_, route_icon_w + ui::px(6), 0);
+    route_start_ = ui::label(c.parent, data_font, theme::INK);
+    ui::set_text(route_start_, origin_label_);
+    lv_obj_set_size(route_start_, start_width, route_h);
+    lv_obj_set_pos(route_start_, 0, 0);
+
+    route_icon_ = ui::label(c.parent, Font::ICON, theme::INK);
+    ui::set_text(route_icon_, arrow);
+    lv_obj_set_size(route_icon_, icon_width, route_h);
+    lv_obj_set_pos(route_icon_, start_width + route_gap, 0);
+
+    route_destination_ = ui::label(c.parent, data_font, theme::INK);
+    ui::set_text(route_destination_, destination_label_);
+    lv_obj_set_size(route_destination_, destination_width, route_h);
+    lv_obj_set_pos(route_destination_, start_width + route_gap + icon_width + route_gap, 0);
 
     const char *headers[4] = {
       plugin_->text("column_line"), plugin_->text("column_platform"),
@@ -151,21 +166,26 @@ class ConnectionsTile : public tessera::Tile {
   }
 
   void on_tick(uint32_t now) override {
+    const uint32_t horizon_end = now ? now + static_cast<uint32_t>(future_hours_) * 3600u : UINT32_MAX;
+    size_t first_visible = 0;
+    while (first_visible < connections_.size() && connections_[first_visible].departure + 60 < now)
+      ++first_visible;
+    size_t visible_count = 0;
+    while (first_visible + visible_count < connections_.size() &&
+           connections_[first_visible + visible_count].departure <= horizon_end)
+      ++visible_count;
+
     const char *why = origin_.empty() || destination_.empty() ? "configure"
                     : !wait_.empty() ? (wait_ == "failed" ? "failed" : "waiting")
-                    : connections_.empty() ? "none" : nullptr;
+                    : visible_count == 0 ? "none" : nullptr;
 
     for (size_t i = 0; i < rows_.size(); ++i) {
       Row &r = rows_[i];
-      if (why || i >= connections_.size()) {
+      if (why || i >= visible_count) {
         clear_row(r);
         continue;
       }
-      const Connection &c = connections_[i];
-      if (c.departure + 60 < now) {
-        clear_row(r);
-        continue;
-      }
+      const Connection &c = connections_[first_visible + i];
       std::string time = tessera::clock_text(c.real ? c.real : c.departure);
       if (c.real > c.departure + 60) {
         int delay = static_cast<int>((c.real - c.departure) / 60);
@@ -191,7 +211,8 @@ class ConnectionsTile : public tessera::Tile {
     }
     if (note_) ui::set_color(note_, theme::MUTED);
     if (route_icon_) ui::set_color(route_icon_, theme::INK);
-    if (route_title_) ui::set_color(route_title_, theme::INK);
+    if (route_start_) ui::set_color(route_start_, theme::INK);
+    if (route_destination_) ui::set_color(route_destination_, theme::INK);
     for (auto &r : rows_) {
       if (r.separator) lv_obj_set_style_bg_color(r.separator, ui::color(theme::MUTED), 0);
     }
@@ -205,13 +226,14 @@ class ConnectionsTile : public tessera::Tile {
   }
 
   const tessera::Plugin *plugin_;
-  int width_ = 0, height_ = 0, row_h_ = 0, count_ = 5;
+  int width_ = 0, height_ = 0, row_h_ = 0, count_ = 8, future_hours_ = 6;
   int col_x_[4]{}, col_w_[4]{};
   std::string origin_, destination_, origin_label_, destination_label_, wait_;
   bool stale_ = false;
   lv_obj_t *header_[4]{};
+  lv_obj_t *route_start_{};
   lv_obj_t *route_icon_{};
-  lv_obj_t *route_title_{};
+  lv_obj_t *route_destination_{};
   std::vector<Row> rows_;
   std::vector<Connection> connections_;
   lv_obj_t *note_{};

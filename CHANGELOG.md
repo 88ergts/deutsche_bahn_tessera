@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.3
+- Places the supported route arrow between separate origin and destination labels.
+- Adds a configurable 1–24 hour look-ahead window for displayed departures (default: 6 hours).
+- Allows up to 12 fetched connections, with 8 by default, so the look-ahead window can include more departures.
+
 ## 0.4.2
 - Uses the same readable, tile-scaled font for every departure data field: train number, platform, direction and time.
 - Replaces the unsupported route-title arrow character with Tessera's supported `arrow right bold outline` display icon.
