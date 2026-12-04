@@ -195,8 +195,8 @@ class ConnectionsTile : public tessera::Tile {
                                   : (!c.real || c.real <= c.departure) ? lv_color_hex(0x4CAF50)
                                   : (c.real - c.departure <= 300u) ? lv_color_hex(0xFFC107)
                                   : lv_color_hex(0xF44336);
-      if (!compact_) ui::set_color(r.cells[3], time_color);
-      else ui::set_color(r.cells[2], time_color);
+      if (!compact_) lv_obj_set_style_text_color(r.cells[3], time_color, 0);
+      else lv_obj_set_style_text_color(r.cells[2], time_color, 0);
     }
     ui::set_text(note_, why ? plugin_->text(why) : (visible.front()->source.empty() ? "" : visible.front()->source.c_str()));
   }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.18
+- Fixes compilation by applying custom punctuality colours through LVGL text styles.
+
 ## 0.4.17
 - Widens the train column to 42% and reduces the duration/changes column to 15%.
 - Reads the real departure time through `actual_departure_time`, whose `_time` suffix lets Tessera convert Home Assistant timestamps correctly.
