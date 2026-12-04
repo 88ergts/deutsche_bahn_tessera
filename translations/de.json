@@ -1,5 +1,7 @@
 {
-  "_meta": {"name": "Deutsch"},
+  "_meta": {
+    "name": "Deutsch"
+  },
   "screen": {
     "select_route": "DB-Info-Gerät auswählen",
     "waiting": "Fahrten werden geladen…",
@@ -24,6 +26,8 @@
     "connection_2": "Verbindung 2",
     "connection_3": "Verbindung 3",
     "connection_4": "Verbindung 4",
-    "connection_5": "Verbindung 5"
+    "connection_5": "Verbindung 5",
+    "walk_minutes": "Gehzeit zum Bahnhof",
+    "walk_minutes_hint": "Abfahrten ausblenden, die früher als jetzt plus Gehzeit abfahren"
   }
 }

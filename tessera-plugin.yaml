@@ -1,5 +1,5 @@
 id: deutsche_bahn
-version: 0.4.19
+version: 0.4.20
 api: "0.26"
 icon: train
 maintainer: local-user
@@ -26,3 +26,4 @@ tiles:
       - { id: connection_5, kind: entity, domains: [sensor], matches: [verbindung_5], attributes: [route, line, departure_time, actual_departure_time, departure_platform, duration, transfers, problems, source], label: connection_5 }
       - { id: count, kind: number, min: 1, max: 5, step: 1, default: 5, label: count, hint: count_hint }
       - { id: future_hours, kind: number, min: 1, max: 24, step: 1, default: 6, label: future_hours, hint: future_hours_hint }
+      - { id: walk_minutes, kind: number, min: 0, max: 60, step: 1, default: 0, unit: min, label: walk_minutes, hint: walk_minutes_hint }

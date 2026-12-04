@@ -1,5 +1,7 @@
 {
-  "_meta": {"name": "English"},
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
     "select_route": "Choose a DB Info device",
     "waiting": "Loading journeys…",
@@ -24,6 +26,8 @@
     "connection_2": "Connection 2",
     "connection_3": "Connection 3",
     "connection_4": "Connection 4",
-    "connection_5": "Connection 5"
+    "connection_5": "Connection 5",
+    "walk_minutes": "Walking time to station",
+    "walk_minutes_hint": "Hide departures earlier than now plus walking time"
   }
 }

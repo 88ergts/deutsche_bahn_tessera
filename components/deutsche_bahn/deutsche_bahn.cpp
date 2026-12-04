@@ -22,6 +22,7 @@ class ConnectionsTile : public tessera::Tile {
     height_ = c.height;
     count_ = c.options["count"] | 5;
     future_hours_ = c.options["future_hours"] | 6;
+    walk_minutes_ = c.options["walk_minutes"] | 0;
     compact_ = c.columns < 4 || c.rows < 3;
 
     const bool large = c.columns >= 6 && c.rows >= 5;
@@ -160,11 +161,12 @@ class ConnectionsTile : public tessera::Tile {
 
   void on_tick(uint32_t now) override {
     ui::set_text(title_, route_name_.empty() ? plugin_->text("select_route") : route_name_);
+    const uint32_t earliest_departure = now ? now + static_cast<uint32_t>(walk_minutes_) * 60u : 0u;
     const uint32_t horizon_end = now ? now + static_cast<uint32_t>(future_hours_) * 3600u : UINT32_MAX;
     std::vector<const Connection *> visible;
     for (const auto &c : connections_) {
       const uint32_t at = c.real ? c.real : c.departure;
-      if (at + 60 < now || at > horizon_end) continue;
+      if ((earliest_departure && at < earliest_departure) || at > horizon_end) continue;
       visible.push_back(&c);
       if (visible.size() >= static_cast<size_t>(count_)) break;
     }
@@ -250,7 +252,7 @@ class ConnectionsTile : public tessera::Tile {
 
   const tessera::Plugin *plugin_;
   Font title_font_ = Font::TITLE, data_font_ = Font::BODY_LARGE, header_font_ = Font::BODY;
-  int width_ = 0, height_ = 0, count_ = 5, future_hours_ = 6;
+  int width_ = 0, height_ = 0, count_ = 5, future_hours_ = 6, walk_minutes_ = 0;
   int title_h_ = 0, header_h_ = 0, row_h_ = 0, note_h_ = 0;
   int col_x_[4]{}, col_w_[4]{};
   bool compact_ = false;

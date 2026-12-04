@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.20
+- Adds a per-tile walking-time setting from 0 to 60 minutes; departures earlier than now plus that time are hidden.
+
 ## 0.4.19
 - Scrolls long train names inside their coloured badge while keeping short names centered.
 
