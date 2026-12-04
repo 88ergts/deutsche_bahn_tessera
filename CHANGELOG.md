@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.19
+- Scrolls long train names inside their coloured badge while keeping short names centered.
+
 ## 0.4.18
 - Fixes compilation by applying custom punctuality colours through LVGL text styles.
 

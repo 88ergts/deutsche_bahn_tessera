@@ -77,6 +77,9 @@ class ConnectionsTile : public tessera::Tile {
         r.cells[0] = ui::label(r.badge, Font::BODY_LARGE, theme::ON_ACCENT);
         lv_obj_set_size(r.badge, std::max(ui::px(50), width_ * 45 / 100), ui::line_height(Font::BODY_LARGE) + ui::px(6));
         lv_obj_set_pos(r.badge, 0, y);
+        lv_obj_set_size(r.cells[0], lv_obj_get_width(r.badge) - ui::px(10), lv_obj_get_height(r.badge));
+        lv_label_set_long_mode(r.cells[0], LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
+        lv_obj_set_style_text_align(r.cells[0], LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_center(r.cells[0]);
         r.cells[1] = ui::label(c.parent, Font::BODY, theme::MUTED);
         r.cells[2] = ui::label(c.parent, data_font_, theme::INK);
@@ -91,6 +94,9 @@ class ConnectionsTile : public tessera::Tile {
         r.cells[0] = ui::label(r.badge, data_font_, theme::ON_ACCENT);
         lv_obj_set_size(r.badge, col_w_[0], row_h_ - ui::px(2));
         lv_obj_set_pos(r.badge, col_x_[0], y);
+        lv_obj_set_size(r.cells[0], col_w_[0] - ui::px(10), row_h_ - ui::px(2));
+        lv_label_set_long_mode(r.cells[0], LV_LABEL_LONG_MODE_SCROLL_CIRCULAR);
+        lv_obj_set_style_text_align(r.cells[0], LV_TEXT_ALIGN_CENTER, 0);
         lv_obj_center(r.cells[0]);
         for (int col = 1; col < 4; ++col) {
           r.cells[col] = ui::label(c.parent, col == 3 ? data_font_ : Font::BODY_LARGE, theme::INK);
