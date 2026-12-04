@@ -82,7 +82,7 @@ class DBTrainSensor(CoordinatorEntity, Entity):
                 "departure": journey.get("Departure") or "",
                 "arrival": journey.get("Arrival") or "",
                 "departure_time": journey.get("Departure Time"),
-                "departure_time_real": journey.get("Departure Time Real"),
+                "actual_departure_time": journey.get("Departure Time Real"),
                 "arrival_time": journey.get("Arrival Time"),
                 "duration": journey.get("Duration") or "",
                 "departure_platform": first_leg.get("Departure Platform") or "",

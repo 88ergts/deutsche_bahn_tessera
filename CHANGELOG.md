@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.17
+- Widens the train column to 42% and reduces the duration/changes column to 15%.
+- Reads the real departure time through `actual_departure_time`, whose `_time` suffix lets Tessera convert Home Assistant timestamps correctly.
+- Shows the real departure time in green when on time, yellow for delays up to five minutes, and red for longer delays.
+
 ## 0.4.16
 - Uses Tessera's device picker to select one DB Info route device; the five matching connection sensors are filled automatically.
 - Reads the five entity options independently, preserving one tile per route and up to five departures per route.

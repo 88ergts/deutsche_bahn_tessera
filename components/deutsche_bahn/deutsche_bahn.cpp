@@ -49,11 +49,11 @@ class ConnectionsTile : public tessera::Tile {
       }
 
       col_x_[0] = 0;
-      col_w_[0] = std::max(ui::px(48), width_ * 27 / 100);
+      col_w_[0] = std::max(ui::px(48), width_ * 42 / 100);
       col_x_[1] = col_w_[0] + ui::px(5);
       col_w_[1] = std::max(ui::px(30), width_ * 13 / 100);
       col_x_[2] = col_x_[1] + col_w_[1] + ui::px(5);
-      col_w_[2] = std::max(ui::px(40), width_ * 30 / 100);
+      col_w_[2] = std::max(ui::px(40), width_ * 15 / 100);
       col_x_[3] = col_x_[2] + col_w_[2] + ui::px(5);
       col_w_[3] = std::max(1, width_ - col_x_[3]);
       for (int i = 0; i < 4; ++i) {
@@ -136,7 +136,7 @@ class ConnectionsTile : public tessera::Tile {
       }
       c.line = attributes["line"] | "";
       c.departure = attributes["departure_time"] | 0u;
-      c.real = attributes["departure_time_real"] | 0u;
+      c.real = attributes["actual_departure_time"] | 0u;
       c.platform = attributes["departure_platform"] | "";
       c.duration = attributes["duration"] | "";
       c.transfers = attributes["transfers"] | 0;
@@ -176,11 +176,7 @@ class ConnectionsTile : public tessera::Tile {
       const Connection &c = *visible[i];
       const bool cancelled = c.problem.find("CANCEL") != std::string::npos;
       const uint32_t actual = c.real ? c.real : c.departure;
-      std::string time = cancelled ? plugin_->text("cancelled") : tessera::clock_text(actual);
-      if (!cancelled && c.real > c.departure + 60) {
-        const int delay = static_cast<int>((c.real - c.departure) / 60);
-        time += " +" + std::to_string(delay);
-      }
+      const std::string time = cancelled ? plugin_->text("cancelled") : tessera::clock_text(actual);
       const std::string product = c.line.empty() ? "Bahn" : c.line;
       const std::string detail = detail_text(c, compact_);
       if (compact_) {
@@ -195,7 +191,10 @@ class ConnectionsTile : public tessera::Tile {
       }
       lv_obj_set_style_opa(r.badge, LV_OPA_COVER, 0);
       lv_obj_set_style_bg_color(r.badge, product_color(product), 0);
-      const auto time_color = cancelled ? theme::MUTED : (c.real > c.departure + 60 ? theme::ACCENT : theme::INK);
+      const lv_color_t time_color = cancelled ? ui::color(theme::MUTED)
+                                  : (!c.real || c.real <= c.departure) ? lv_color_hex(0x4CAF50)
+                                  : (c.real - c.departure <= 300u) ? lv_color_hex(0xFFC107)
+                                  : lv_color_hex(0xF44336);
       if (!compact_) ui::set_color(r.cells[3], time_color);
       else ui::set_color(r.cells[2], time_color);
     }

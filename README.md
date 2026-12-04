@@ -2,7 +2,7 @@
 
 Das Plugin zeigt bis zu fünf Abfahrten aus der Home-Assistant-Integration [DB Info](https://github.com/EiS94/db_info) in einer Tessera-Kachel an. Jede Kachel ist an genau ein DB-Info-Gerät gebunden. Die fünf Sensoren „Verbindung 1“ bis „Verbindung 5“ dieses Geräts werden automatisch den fünf Verbindungsfeldern zugeordnet. Damit lassen sich mehrere Routen in getrennten Kacheln anzeigen.
 
-Das Layout orientiert sich an der DB Info Card: farbige Zug-Kennzeichnungen, Gleis, Dauer, Umstiege und Abfahrtszeit. Bei Verspätungen zeigt es die prognostizierte Zeit und die Abweichung. Das Layout skaliert bis 8×8. Anzahl der Abfahrten und Vorschauzeitraum lassen sich je Kachel einstellen.
+Das Layout orientiert sich an der DB Info Card: farbige Zug-Kennzeichnungen, Gleis, Dauer, Umstiege und Abfahrtszeit. Das Layout skaliert bis 8×8. Die Zugspalte nutzt mehr Breite als die Dauer-/Umstiegsspalte. Die Uhrzeit zeigt, wenn verfügbar, die Echtzeit-Abfahrt: grün bei pünktlich oder früher, gelb bis einschließlich fünf Minuten Verspätung, rot bei mehr als fünf Minuten. Anzahl der Abfahrten und Vorschauzeitraum lassen sich je Kachel einstellen.
 
 ## Kompatibilität
 
@@ -15,7 +15,7 @@ DB Info liefert einige Attribute mit Leerzeichen und Großbuchstaben, etwa „De
 1. Installiere und richte die DB Info-Integration ein. Pro Route legt sie ein Gerät mit fünf Sensoren „Verbindung 1“ bis „Verbindung 5“ an.
 2. Sichere die vorhandene Datei `custom_components/db_info/sensor.py`.
 3. Ersetze sie durch die mitgelieferte `home_assistant/db_info_sensor_aliases/sensor.py`.
-4. Starte Home Assistant neu. Prüfe bei einem Sensor der Route, dass neben den bisherigen Attributen auch `route`, `line`, `departure_time`, `departure_time_real`, `departure_platform`, `duration`, `transfers`, `problems` und `source` vorhanden sind.
+4. Starte Home Assistant neu. Prüfe bei einem Sensor der Route, dass neben den bisherigen Attributen auch `route`, `line`, `departure_time`, `actual_departure_time`, `departure_platform`, `duration`, `transfers`, `problems` und `source` vorhanden sind.
 
 ## Tessera einrichten
 
